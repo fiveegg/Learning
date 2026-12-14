@@ -3,7 +3,7 @@ import path from 'node:path'
 import { readFile } from 'node:fs/promises'
 import {getContentType} from './utils/getContentType.js'
 import { sendResponse } from './utils/sendResponse.js'
-import { handlePriceStream } from './utils/handlePriceStream.js'
+import { handlePriceStream, handleInvest} from './handlers/routeHandlers.js'
 
 
 const PORT = 8000
@@ -15,6 +15,8 @@ const server = http.createServer( async (req, res) => {
   const filePath = path.join(publicDir, filename)
   if(req.url === '/api/price' && req.method === 'GET'){
     return  handlePriceStream(res)
+  }else if(req.method === 'POST' && pathname === '/api/invest') {
+    return handleInvest(req, res)
   }
   try{
     const content = await readFile(filePath)
