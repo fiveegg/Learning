@@ -2,6 +2,7 @@ import http, { createServer } from 'node:http'
 import path from 'node:path'
 import { readFile } from 'node:fs/promises'
 import {getContentType} from './utils/getContentType.js'
+import { sendResponse } from './utils/sendResponse.js'
 
 
 const PORT = 8000
@@ -16,10 +17,8 @@ const server = http.createServer( async (req, res) => {
     const content = await readFile(filePath)
     const ext = path.extname(filePath).toLowerCase()
     const contentType = getContentType(ext)
-
-    res.setHeader('content-Type', contentType)
-    res.statusCode = 200
-    res.end(content)
+    
+    sendResponse(res, 200, contentType, content)
   }catch(err){
     res.statusCode = err.code === 'ENOENT' || err.code === 'EISDIR' ? 404 : 500
     res.end(console.log(err))
