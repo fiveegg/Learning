@@ -3,7 +3,7 @@ import { json as readJsonBody } from 'node:stream/consumers'
 import { appendFile, mkdir } from 'node:fs/promises'
 
 const purchasesFile = new URL('../data/purchases.txt', import.meta.url)
-
+await mkdir(new URL('.', purchasesFile), { recursive: true })
 
 
 const basePrice = 2300

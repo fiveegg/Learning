@@ -18,3 +18,5 @@ npm-debug.log*
 # IDE
 .vscode/
 .idea/
+
+/Node.jsLearning/03GoldDigger/data/purchases.txt
