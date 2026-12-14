@@ -7,7 +7,7 @@ const liveStatus = 'Live Price 🟢'
 const investBtn = document.getElementById('invest-btn')
 const investAmount = document.getElementById('investment-amount')
 const investmentSummary = document.getElementById('investment-summary')
-const investmentDialog = document.querySelector('investment-summary')
+const investmentDialog = document.querySelector('dialog.outputs')
 
 priceStream.onmessage = (event) => {
     const {price} = JSON.parse(event.data)
@@ -29,7 +29,7 @@ investBtn.form.addEventListener('submit' ,async (event) => {
             body: JSON.stringify({ amount: investAmount.valueAsNumber })
         })
         if(!res.ok){
-            throw new Error(`Purchase request failed with status ${response.status}`)
+            throw new Error(`Purchase request failed with status ${res.status}`)
         }
         const { amount, ounces } = await res.json()
         investmentSummary.textContent = `You just bought ${ounces.toFixed(4)} ozt for £${amount.toFixed(2)}.`

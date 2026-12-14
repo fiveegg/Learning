@@ -7,11 +7,20 @@ const purchasesFile = new URL('../data/purchases.txt', import.meta.url)
 
 
 const basePrice = 2300
+const quoteIntervalMs = 2000
+let currentPrice = basePrice
+let nextPriceUpdateAt = 0
 
 export function getPrice(){
-    const offset = (Math.floor(Math.random() * 201) - 100) / 100
-    const price = basePrice + offset
-    return price
+    const now = Date.now()
+
+    if(now >= nextPriceUpdateAt){
+        const offset = (Math.floor(Math.random() * 201) - 100) / 100
+        currentPrice = basePrice + offset
+        nextPriceUpdateAt = now + quoteIntervalMs
+    }
+
+    return currentPrice
 }
 
 
@@ -32,8 +41,8 @@ export async function handleInvest(req, res){
     try{
         body = await readJsonBody(req)
     }catch{
-        return sendResponse(res, 404, 'application/json', JSON.stringify({
-            error: 'Amount must be a positive number.'
+        return sendResponse(res, 400, 'application/json', JSON.stringify({
+            error: 'Invalid JSON request body.'
         }))
     }
     const amount = body?.amount  
@@ -42,7 +51,7 @@ export async function handleInvest(req, res){
             error: 'Amount must be a positive number.'
         }))
     }
-    const price = getPrice()
+    const price = currentPrice
     const purchase = {
         amount,
         price,
