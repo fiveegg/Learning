@@ -33,7 +33,7 @@ export async function handleNews(req, res) {
     res.setHeader("Connection", "keep-alive")
 
 
-    setInterval( () => {
+    const timer = setInterval( () => {
         let randomIndex = Math.floor(Math.random() * stories.length)
         res.write(
             `data:${JSON.stringify({
@@ -42,4 +42,5 @@ export async function handleNews(req, res) {
             })}\n\n`
         )
     }, 3000)
+    res.once('close', () => clearInterval(timer))
 }
