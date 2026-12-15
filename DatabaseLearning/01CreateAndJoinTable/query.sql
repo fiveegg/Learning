@@ -1,1 +1,2 @@
-SELECT id, brand, model FROM cars ORDER BY id;
+SELECT name, role, city, state FROM staff
+  RIGHT JOIN dealerships ON dealership_id = dealerships.id;
