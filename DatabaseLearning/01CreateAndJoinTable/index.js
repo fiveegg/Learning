@@ -27,7 +27,7 @@ import fs from 'fs';
 
 
   // Run the query from the query file
-  const response = await db.query(query);
+  const response = await db.exec(query);
 
   console.clear();
   console.table(response.rows);
