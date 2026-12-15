@@ -16,7 +16,8 @@ ALTER COLUMN dealership_id SET NOT NULL;
 
 -- 4. Add the foreign key constraint
 ALTER TABLE cars
-ADD CONSTRAINT
+ADD CONSTRAINT cars_dealership_id_fkey
+FOREIGN KEY (dealership_id) REFERENCES dealerships(id);
 
 /*
 	Alter the cars table
