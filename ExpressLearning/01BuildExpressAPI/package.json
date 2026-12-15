@@ -1,12 +1,12 @@
 {
   "dependencies": {
+    "cors": "^2.8.6",
     "express": "^5.3.0"
   },
   "name": "buildexpressapi",
   "version": "1.0.0",
   "description": "a express app about startup planet",
   "main": "data.js",
-  "devDependencies": {},
   "scripts": {
     "start": "node server.js"
   },
