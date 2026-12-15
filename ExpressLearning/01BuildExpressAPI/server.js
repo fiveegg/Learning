@@ -47,4 +47,12 @@ app.get('/api', (req, res) => {
   res.json(startups)
 })
 
+app.get('/api/:field/:term', (req, res) => {
+  const { feild, term } = req.params
+  const filteredData = startups.filter(
+    startup => startup[feild].toLowerCase() === term.toLowerCase()
+  )
+  res.json(filteredData)
+})
+
 app.listen(PORT, () => console.log(`server connected on port ${PORT}`))
