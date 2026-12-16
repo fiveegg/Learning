@@ -43,6 +43,8 @@ export async function registerUser(req, res) {
       [name, email, username, hashed]
     )
 
+    req.session.userId = result.lastID
+
     res.status(201).json({ message: 'User registered'})
   } catch (err) {
       console.error('Registration error:', err.message);
