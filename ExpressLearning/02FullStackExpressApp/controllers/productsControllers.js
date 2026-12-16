@@ -1,7 +1,7 @@
 import {getDBConnection} from '../db/db.js'
 
 
-export async function getGenres() {
+export async function getGenres(req, res) {
   const db = await getDBConnection()
 
   try {
@@ -13,21 +13,25 @@ export async function getGenres() {
   }
 }
 
-export async function getProducts() {
+export async function getProducts(req, res) {
   try {
     const db = await getDBConnection()
 
     let query = 'SELECT * from products'
     let params = []
 
-    const { genre } = req.query
+    const { genre, search } = req.query
 
     if (genre) {
-      query += `WHERE genre = ?`
+      query += ` WHERE genre = ?`
       params.push(genre)
+    } else if (search) {
+      query += ` WHERE genre LIKE ? OR title LIKE ? OR artist LIKE ?`
+      const searchPattern = `%${search}%`
+      params.push(searchPattern, searchPattern, searchPattern)
     }
 
-    const products = db.all(query,params)
+    const products =await db.all(query,params)
     res.json(products)
     console.log('products')
   }catch (err) {
