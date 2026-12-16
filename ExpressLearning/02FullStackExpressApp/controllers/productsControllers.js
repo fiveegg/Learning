@@ -1,7 +1,16 @@
-export async function getGenres(){
+import {getDBConnection} from '../db/db.js'
 
-  console.log('genres')
 
+export async function getGenres() {
+  const db = await getDBConnection()
+
+  try {
+    const genreRows = await db.all(`SELECT DISTINCT genre FROM products`)
+    const genres = genreRows.map(row => row.genre)
+    res.json(genres)
+  } catch (err) {
+    res.status(500).json({error: 'Failed to fetch genres', details: err.message})
+  }
 }
 
 export async function getProducts(){
