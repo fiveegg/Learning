@@ -21,6 +21,23 @@ export async function registerUser(req, res) {
     return res.status(400).json({ error: 'Invalid email format' })
   }
 
+  const existing = await db.get(
+    `SELECT id FROM users WHERE email = ? OR username = ?`,
+    [email, username]
+  )
+
+  if (existing) {
+    return res.status(400).json({ error: 'Email or username already in use.' })
+  }
+
+  const result = await db.run(
+    `INSERT into users (name, email, username, password)
+    VALUES (?,?,?,?)`,
+    [name, email, username, password]
+  )
+
+  res.statue(201).json({ message: 'User registered'})
+
   console.log('req.body: ', req.body)
   res.json({ ok: true })
 }
