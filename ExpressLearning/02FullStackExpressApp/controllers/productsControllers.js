@@ -13,8 +13,15 @@ export async function getGenres() {
   }
 }
 
-export async function getProducts(){
+export async function getProducts() {
+  try {
+    const db = await getDBConnection()
 
-  console.log('products')
-
+    let query = 'SELECT * from products'
+    const products = db.all(query)
+    res.json(products)
+    console.log('products')
+  }catch (err) {
+      res.status(500).json({error: 'Failed to fetch products', details: err.message})
+    }
 }
