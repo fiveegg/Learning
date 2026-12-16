@@ -18,7 +18,16 @@ export async function getProducts() {
     const db = await getDBConnection()
 
     let query = 'SELECT * from products'
-    const products = db.all(query)
+    let params = []
+
+    const { genre } = req.query
+
+    if (genre) {
+      query += `WHERE genre = ?`
+      params.push(genre)
+    }
+
+    const products = db.all(query,params)
     res.json(products)
     console.log('products')
   }catch (err) {
