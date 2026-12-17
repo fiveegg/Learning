@@ -37,3 +37,19 @@ export async function getCartCount(req, res) {
 
   res.json({ totalItems: result.totalItems || 0 })
 }
+
+export async function getAll(req, res) {
+  if (!req.session.userId) {
+    return res.json({err: 'not logged in'})
+  }
+
+  const db = await getDBConnection()
+
+  const items = await db.get(
+    `SELECT ci.id AS cartItemId, ci.quantity, p.title, p.artist, p.price
+    FROM cart_items ci JOIN products p
+    ON p.id = ci.product_id WHERE ci.user_id = ?`,
+    [req.session.userId])
+
+  res.json({items})
+}
