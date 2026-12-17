@@ -1,34 +1,49 @@
-import { logout } from './logout.js'
-import { checkAuth, renderGreeting, showHideMenuItems } from './authUI.js'
-import { loadCart, removeItem, removeAll } from './cartService.js'
+<!DOCTYPE html>
+<html lang="en">
 
-const dom = {
-  checkoutBtn: document.getElementById('checkout-btn'),
-  userMessage: document.getElementById('user-message'),
-  cartList: document.getElementById('cart-list'),
-  cartTotal: document.getElementById('cart-total')
-}
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plaster&family=Poppins:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <title>Spiral Sounds</title>
+</head>
 
-document.getElementById('logout-btn').addEventListener('click', logout)
+<body>
+  <div class="top-banner">
+    <p id="greeting" class="top-banner-greeting"></p>
+    <button class="menu-toggle" aria-label="Toggle menu"><img src="images/menu.svg" alt=""></button>
+    <nav class="header-menu" aria-label="Main menu">
+      <a href="/login.html" id="login">Log in</a>
+      <a href="/signup.html" id="signup">Sign up</a>
+      <button class="main-btn" id="logout-btn">Log out</button>
+    </nav>
+  </div>
 
-dom.cartList.addEventListener('click', event => {
-  if (event.target.matches('.remove-btn')) {
-    removeItem(event.target.dataset.id, dom)
-  }
-})
+  <header>
+    <a href="/"><img src="/images/spiral_logo.png" alt="Spiral Sounds Logo"></a>
+    <div class="header-text">
+      <h1>Spiral Sounds</h1>
+      <p class="subhead">The best in vinyl</p>
+    </div>
+  </header>
 
-dom.checkoutBtn.addEventListener('click', () => {
-  removeAll(dom)
-  dom.userMessage.textContent = 'Your order has been sent for processing.'
-  dom.checkoutBtn.classList.add('visually-hidden')
-  dom.cartTotal.classList.add('visually-hidden')
-})
+  <main class="cart-main">
+    <h2>Your Basket</h2>
+    <ul id="cart-list"></ul>
+    <p id="cart-total"></p>
+    <p id="user-message"></p>
+    <button class="main-btn" id="checkout-btn">Checkout</button>
 
-async function init() {
-  loadCart(dom)
-  const name = await checkAuth()
-  renderGreeting(name)
-  showHideMenuItems(name)
-}
+  </main>
+  <footer>
+    <p>© Spiral Sounds</p>
+  </footer>
+  <script src="js/menu.js" type="module"></script>
+  <script src="js/cart.js" type="module"></script>
+</body>
 
-init()
+</html>

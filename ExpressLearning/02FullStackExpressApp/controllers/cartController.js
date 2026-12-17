@@ -45,7 +45,7 @@ export async function getAll(req, res) {
 
   const db = await getDBConnection()
 
-  const items = await db.get(
+  const items = await db.all(
     `SELECT ci.id AS cartItemId, ci.quantity, p.title, p.artist, p.price
     FROM cart_items ci JOIN products p
     ON p.id = ci.product_id WHERE ci.user_id = ?`,
@@ -73,8 +73,18 @@ export async function deleteItem(req, res) {
 
   await db.run(
     `DELETE FROM cart_items WHERE id = ? AND user_id = ?`,
-    [itemId, user.session.userId]
+    [itemId, req.session.userId]
   )
 
   res.status(204).send()
+}
+
+export async function deleteAll(req, res) {
+
+  const db = await getDBConnection()
+
+  await db.run('DELETE FROM cart_items WHERE user_id = ?', [req.session.userId])
+
+  res.status(204).send()
+
 }
