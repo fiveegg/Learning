@@ -65,7 +65,7 @@ export async function loginUser(req, res) {
   try {
     const db = await getDBConnection()
 
-    const user = await db.get(`SELECT * from users WHERE name = ?`, [username])
+    const user = await db.get(`SELECT * from users WHERE username = ?`, [username])
 
     if (!user) {
       return res.json.status(401).json({ error: 'Invalid credentials'})
@@ -85,4 +85,11 @@ export async function loginUser(req, res) {
     console.error('Login error:', err.message)
     res.status(500).json({ error: 'Login failed. Please try again.' })
   }
+}
+
+
+export async function logOutUser(req, res) {
+  req.session.destroy(() => {
+    res.json()
+  })
 }
