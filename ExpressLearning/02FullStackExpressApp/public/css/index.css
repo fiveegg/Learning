@@ -281,7 +281,7 @@ button:active {
         right: 0;
         z-index: 1;
         border-left: 2px solid var(--color-accent);
-        min-height: 100vh; 
+        min-height: 100vh;
         gap: 1em;
     }
 
