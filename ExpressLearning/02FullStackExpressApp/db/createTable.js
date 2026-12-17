@@ -32,7 +32,7 @@ async function createTable() {
   `)
 
   await db.exec(`
-         CREATE TABLE cart_items (
+         CREATE TABLE IF NOT EXISTS cart_items (
                id INTEGER PRIMARY KEY AUTOINCREMENT,
                user_id INTEGER NOT NULL,
                product_id INTEGER NOT NULL,

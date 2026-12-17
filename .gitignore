@@ -20,3 +20,4 @@ npm-debug.log*
 .idea/
 
 /Node.jsLearning/03GoldDigger/data/purchases.txt
+/ExpressLearning/02FullStackExpressApp/db/database.db

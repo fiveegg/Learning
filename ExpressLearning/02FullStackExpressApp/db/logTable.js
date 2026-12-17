@@ -9,7 +9,7 @@ async function viewAllProducts() {
   const cartTable = 'cart_items'
 
   try {
-    const table = await db.all('SELECT * FROM ${cartTable}')
+    const table = await db.all(`SELECT * FROM ${cartTable}`)
     console.table(table)
   } catch (err) {
     console.error('Error fetching products:', err.message)
