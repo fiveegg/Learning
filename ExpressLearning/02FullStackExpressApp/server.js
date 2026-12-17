@@ -2,6 +2,7 @@ import 'dotenv/config'
 import express from 'express'
 import { productsRouter } from './routes/products.js'
 import { authRouter } from './routes/auth.js'
+import {cartRouter} from './routes/cart.js'
 import { meRouter } from './routes/me.js'
 import session from 'express-session'
 

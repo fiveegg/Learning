@@ -1,7 +1,8 @@
 import { getProducts, populateGenreSelect } from './productService.js'
 import { renderProducts, applySearchFilter } from './productUI.js'
-import { checkAuth, renderGreeting } from './authUI.js'
+import { checkAuth, renderGreeting, showHideMenuItems } from './authUI.js'
 import { logout } from './logout.js'
+import { updateCartIcon } from './cartService.js'
 
 document.getElementById('logout-btn').addEventListener('click', logout)
 
@@ -17,6 +18,10 @@ async function init() {
   const name = await checkAuth()
   renderGreeting(name)
   renderProducts(products)
+  showHideMenuItems(name)
+  if (name) {
+    await updateCartIcon()
+  }
 }
 
 init()
