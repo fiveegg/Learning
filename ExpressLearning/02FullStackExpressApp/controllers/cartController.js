@@ -39,9 +39,6 @@ export async function getCartCount(req, res) {
 }
 
 export async function getAll(req, res) {
-  if (!req.session.userId) {
-    return res.json({err: 'not logged in'})
-  }
 
   const db = await getDBConnection()
 
