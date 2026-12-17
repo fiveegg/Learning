@@ -31,6 +31,10 @@ async function createTable() {
         );
   `)
 
+
+
+  `)
+
   await db.close()
   console.log('Table created')
 }

@@ -23,7 +23,7 @@ signinForm.addEventListener('submit', async (e) => {
 
     const data = await res.json()
 
-    if (res.ok) { 
+    if (res.ok) {
       window.location.href = '/'
     } else {
       errorMessage.textContent = data.error || 'Login failed. Please try again.'

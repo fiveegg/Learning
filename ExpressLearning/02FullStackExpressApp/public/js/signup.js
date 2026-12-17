@@ -1,5 +1,5 @@
 const signupForm = document.getElementById('signup-form')
-const errorMessage = document.getElementById('error-message') 
+const errorMessage = document.getElementById('error-message')
 
 signupForm.addEventListener('submit', async (e) => {
   e.preventDefault() // Prevent form from reloading

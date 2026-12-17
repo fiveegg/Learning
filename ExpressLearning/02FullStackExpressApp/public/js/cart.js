@@ -29,6 +29,6 @@ async function init() {
   // const username = await checkAuth()
   // renderGreeting(username)
   // showHideMenuItems(username)
-} 
- 
+}
+
 init()

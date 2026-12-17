@@ -68,7 +68,7 @@ export async function loginUser(req, res) {
     const user = await db.get(`SELECT * from users WHERE username = ?`, [username])
 
     if (!user) {
-      return res.json.status(401).json({ error: 'Invalid credentials'})
+      return res.status(401).json({ error: 'Invalid credentials'})
     }
     const isValid = await bcrypt.compare(password, user.password)
 

@@ -6,7 +6,7 @@ export async function checkAuth() {
     if (!res.ok) {
       console.warn('Unexpected response:', res.status)
       return 'Guest'
-    } 
+    }
 
     const user = await res.json()
     if (user.isGuest) {

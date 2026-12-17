@@ -8,7 +8,7 @@ export async function getCurrentUser(req, res) {
       return res.json({ isLoggedIn: false })
     }
 
-    const user = await db.get(`SELECT name from users WHERE id = ?`
+    const user = await db.get(`SELECT name from users WHERE id = ?`,
       [req.session.userId]
     )
 

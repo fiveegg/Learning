@@ -12,11 +12,13 @@
 </head>
 
 <body>
-  <div class="top-banner">
+  <div class="top-banner" id = "top-banner">
+    <p id="greeting" class="top-banner-greeting"></p>
     <button class="menu-toggle" aria-label="Toggle menu">☰</button>
     <nav class="header-menu" aria-label="Main menu">
-      <a href="#">Login</a>
-      <a href="#">Cart</a>
+      <a href="/login.html">Login</a>
+      <a href="/cart.html">Cart</a>
+      <button class="main-btn" id="logout-btn">Log out</button>
       <form role="search">
         <label for="search-input" class="visually-hidden">Search products</label>
         <input type="text" placeholder="Search..." id="search-input">
