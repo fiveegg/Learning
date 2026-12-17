@@ -5,7 +5,7 @@ import session from 'express-session'
 
 const app = express()
 const PORT = 8000
-const secret = process.env.SPIRAL_SESSION_SECRET || 'jellyfish-baskingshark'
+const secret = process.env.SPIRAL_SESSION_SECRET
 /*
 Challenge:
     1. Use express.static() to serve all the files in 'public'.
