@@ -1,13 +1,11 @@
 import sqlite3 from 'sqlite3'
 import { open } from 'sqlite'
 import path from 'node:path'
+import {getDBConnection} from './db.js'
 
 async function createTable() {
 
-  const db = await open({
-    filename: path.join('database.db'),
-      driver: sqlite3.Database
-  })
+  const db = await getDBConnection()
 
   await db.exec(`
     CREATE TABLE IF NOT EXISTS products (
@@ -21,6 +19,17 @@ async function createTable() {
         stock INTEGER
         )
     `)
+
+  await db.exec(`
+         CREATE TABLE IF NOT EXISTS users (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT,
+        email TEXT UNIQUE NOT NULL,
+        username TEXT UNIQUE NOT NULL,
+        password TEXT NOT NULL,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+        );
+  `)
 
   await db.close()
   console.log('Table created')
