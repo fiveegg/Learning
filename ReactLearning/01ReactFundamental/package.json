@@ -8,6 +8,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "nodemon": "^3.1.14",
     "react": "19.0.0-rc-df783f9ea1-20240708",
     "react-dom": "19.0.0-rc-df783f9ea1-20240708",
     "vite": "latest"
