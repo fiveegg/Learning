@@ -5,6 +5,7 @@ import data from './data.js'
 export default function App() {
   const entryElement = data.map((entry) => {
     return <Entry
+      key={entry.id}
       img={entry.img}
       title={entry.title}
       country={entry.country}
