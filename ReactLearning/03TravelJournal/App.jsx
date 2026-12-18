@@ -5,7 +5,7 @@ import data from './data.js'
 export default function App() {
   const entryElement = data.map((entry) => {
     return <Entry
-    entry = {entry}
+    {...entry}
     />
   })
   return (
