@@ -3,8 +3,12 @@
  * and render it here in the App component
  */
 
+import Header from './components/Header.jsx'
+
 export default function App() {
   return (
-      <h1>Hello world!</h1>
+    <>
+      <Header />
+    </>
   )
 }
