@@ -1,14 +1,11 @@
 import padsData from "./pads"
 import React from "react"
+import Pad from "./Pad.jsx"
 
 export default function App(props) {
   const [pads, setPads] = React.useState(padsData)
-
-  const style = {
-    backgroundColor: props.darkMode ? "#222222" : "#cccccc"
-  }
   const buttonElements = pads.map(pad => {
-    return <button key = {pad.id} style={style}></button>
+    return <Pad key={pad.id} color={pad.color}/>
   })
     return (
         <main>
