@@ -6,17 +6,38 @@ import { getRecipeFromOpenRouter } from "../ai.js"
 export default function Main() {
     const [ingredients, setIngredients] = React.useState([])
     const [recipe, setRecipe] = React.useState(false)
+    const [isGenerating, setIsGenerating] = React.useState(false)
+    const [recipeError, setRecipeError] = React.useState("")
 
     async function getRecipe() {
-      const recipeResult = await getRecipeFromOpenRouter(ingredients)
-      setRecipe(recipeResult)
+        setIsGenerating(true)
+        setRecipeError("")
+
+        try {
+            const ingredientNames = ingredients.map(({ name }) => name)
+            const recipeResult = await getRecipeFromOpenRouter(ingredientNames)
+            setRecipe(recipeResult)
+        } catch (error) {
+            console.error("Recipe generation failed", error)
+            setRecipeError("We couldn't generate a recipe. Please try again.")
+        } finally {
+            setIsGenerating(false)
+        }
     }
 
     function addIngredient(formData) {
-        const newIngredient = formData.get("ingredient")
+        const newIngredient = {
+            id: crypto.randomUUID(),
+            name: formData.get("ingredient"),
+        }
         setIngredients(prevIngredients => [...prevIngredients, newIngredient])
     }
 
+    function removeIngredient(id) {
+        setIngredients(prevIngredients =>
+            prevIngredients.filter(ingredient => ingredient.id !== id)
+        )
+    }
     return (
         <main>
             <form action={addIngredient} className="add-ingredient-form">
@@ -33,10 +54,16 @@ export default function Main() {
                 <IngredientsList
                     ingredients={ingredients}
                     getRecipe={getRecipe}
+                    isGenerating={isGenerating}
+                    onRemoveIngredient={removeIngredient}
                 />
             }
 
-        {recipe && <ClaudeRecipe recipe={recipe}/>}
+            <div role="status" className="recipe-status">
+                {isGenerating && "Creating a recipe from your ingredients…"}
+                {recipeError && <span className="recipe-error">{recipeError}</span>}
+            </div>
+            {recipe && <ClaudeRecipe recipe={recipe} />}
         </main>
     )
 }

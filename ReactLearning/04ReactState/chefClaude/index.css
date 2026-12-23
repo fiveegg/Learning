@@ -65,11 +65,40 @@ main {
 
 ul.ingredients-list {
     margin-bottom: 48px;
+    padding-left: 0;
 }
 
 ul.ingredients-list > li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 0;
     color: #475467;
     line-height: 28px;
+    overflow-wrap: anywhere;
+}
+
+.remove-ingredient-button {
+    flex-shrink: 0;
+    padding: 4px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: transparent;
+    color: #9f3a2c;
+    font: inherit;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    cursor: pointer;
+}
+
+.remove-ingredient-button:hover {
+    background: #fce9e5;
+}
+
+.remove-ingredient-button:focus-visible {
+    outline: 2px solid #9f3a2c;
+    outline-offset: 2px;
 }
 
 .get-recipe-container {
@@ -103,6 +132,20 @@ ul.ingredients-list > li {
     font-family: Inter, sans-serif;
     font-size: 0.875rem;
     cursor: pointer;
+}
+
+.get-recipe-container button:disabled {
+    opacity: 0.7;
+    cursor: default;
+}
+
+.recipe-status:not(:empty) {
+    margin-top: 12px;
+    color: #475467;
+}
+
+.recipe-error {
+    color: #9f3a2c;
 }
 
 .suggested-recipe-container {
