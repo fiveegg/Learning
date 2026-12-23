@@ -1,5 +1,5 @@
 import { test, expect, describe } from 'vitest'
-import { render } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
 import App from './App.jsx'
 
@@ -29,5 +29,16 @@ describe ("App", () => {
 
     expect(screen.getByText("Code without coffee")).toBeInTheDocument()
 
+  })
+
+  test("gets a new meme image", async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    const getMemeImageButton = screen.getByRole("button")
+
+    await user.click(getMemeImageButton)
+
+    const images = screen.getAllByRole('img')
+    expect(images[1].src).toBe("https://i.imgflip.com/1c1uej.jpg")
   })
 })
