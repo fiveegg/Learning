@@ -6,11 +6,13 @@ export default function App(props) {
   const [pads, setPads] = React.useState(padsData)
 
   const buttonElements = pads.map(pad => (
-    <Pad key={pad.id} color={pad.color} on={pad.on} toggle={toggle} />
+    <Pad key={pad.id} color={pad.color} on={pad.on} toggle={toggle} id={pad.id} />
   ))
 
-  function toggle() {
-    console.log("button clicked!")
+  function toggle(id) {
+    setPads(prev => prev.map(pad =>
+      pad.id === id ? { ...pad, on: !pad.on } : pad
+    ))
   }
   return (
       <main>
