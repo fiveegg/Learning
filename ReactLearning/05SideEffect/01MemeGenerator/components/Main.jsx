@@ -16,6 +16,15 @@ export default function Main() {
       .then(data => setAllMeme(data.data.meme))
   }, [])
 
+  function getMemeImage() {
+    const randomNumber = Math.floor(Math.random() * allMeme.length)
+    const newMemeUrl = allMeme(randomNumber).imageUrl
+    setMeme(prevMeme => ({
+      ...prevMeme,
+      imageUrl: newMemeUrl
+    }))
+  }
+
   function handleChange(event) {
     const { value, name } = event.currentTarget
     setMeme(prevMeme => ({
