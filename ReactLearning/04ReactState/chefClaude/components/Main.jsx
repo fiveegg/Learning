@@ -8,6 +8,7 @@ export default function Main() {
     const [recipe, setRecipe] = React.useState(false)
     const [isGenerating, setIsGenerating] = React.useState(false)
     const [recipeError, setRecipeError] = React.useState("")
+    const recipeSection = React.useRef(null)
 
     async function getRecipe() {
         setIsGenerating(true)
@@ -52,6 +53,7 @@ export default function Main() {
 
             {ingredients.length > 0 &&
                 <IngredientsList
+                    ref={recipeSection}
                     ingredients={ingredients}
                     getRecipe={getRecipe}
                     isGenerating={isGenerating}

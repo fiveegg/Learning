@@ -13,12 +13,12 @@ export default function Main() {
   React.useEffect(() => {
     fetch("https://api.imgflip.com/get_memes")
       .then(res => res.json())
-      .then(data => setAllMeme(data.data.meme))
+      .then(data => setAllMeme(data.data.memes))
   }, [])
 
   function getMemeImage() {
     const randomNumber = Math.floor(Math.random() * allMeme.length)
-    const newMemeUrl = allMeme(randomNumber).imageUrl
+    const newMemeUrl = allMeme[randomNumber].url
     setMeme(prevMeme => ({
       ...prevMeme,
       imageUrl: newMemeUrl
@@ -54,7 +54,7 @@ export default function Main() {
                       value={meme.bottomText}
                   />
               </label>
-              <button>Get a new meme image 🖼</button>
+              <button onClick={getMemeImage}>Get a new meme image 🖼</button>
           </div>
           <div className="meme">
               <img src= {meme.imageUrl}/>
