@@ -8,6 +8,14 @@ export default function Main() {
       imageUrl:"http://i.imgflip.com/1bij.jpg"
   })
 
+  const [allMeme, setAllMeme] = React.useState([])
+
+  React.useEffect(() => {
+    fetch("https://api.imgflip.com/get_memes")
+      .then(res => res.json())
+      .then(data => setAllMeme(data.data.meme))
+  }, [])
+
   function handleChange(event) {
     const { value, name } = event.currentTarget
     setMeme(prevMeme => ({
