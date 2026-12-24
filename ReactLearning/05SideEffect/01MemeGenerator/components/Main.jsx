@@ -2,37 +2,45 @@ import React from 'react'
 
 export default function Main() {
 
-    const [text, setText] = React.useState({
-        topText: "One does not simply",
-        bottomText: "Walk into Mordor",
-        imageUrl:"http://i.imgflip.com/1bij.jpg"
-    })
+  const [meme, setMeme] = React.useState({
+      topText: "One does not simply",
+      bottomText: "Walk into Mordor",
+      imageUrl:"http://i.imgflip.com/1bij.jpg"
+  })
 
-    return (
-        <main>
-            <div className="form">
-                <label>Top Text
-                    <input
-                        type="text"
-                        placeholder="One does not simply"
-                        name="topText"
-                    />
-                </label>
+  function handleChange(event) {
+    const { value } = event.currentTarget
+    setMeme(prevMeme => ({
+      ...prevMeme,
+      topText: value
+    }))
+  }
+  return (
+      <main>
+          <div className="form">
+              <label>Top Text
+                  <input
+                      type="text"
+                      placeholder="One does not simply"
+                      name="topText"
+                      onChange={handleChange}
+                  />
+              </label>
 
-                <label>Bottom Text
-                    <input
-                        type="text"
-                        placeholder="Walk into Mordor"
-                        name="bottomText"
-                    />
-                </label>
-                <button>Get a new meme image 🖼</button>
-            </div>
-            <div className="meme">
-                <img src= {text.imageUrl}/>
-                <span className="top">{text.topText}</span>
-                <span className="bottom">{text.bottomText}</span>
-            </div>
-        </main>
-    )
+              <label>Bottom Text
+                  <input
+                      type="text"
+                      placeholder="Walk into Mordor"
+                      name="bottomText"
+                  />
+              </label>
+              <button>Get a new meme image 🖼</button>
+          </div>
+          <div className="meme">
+              <img src= {meme.imageUrl}/>
+              <span className="top">{meme.topText}</span>
+              <span className="bottom">{meme.bottomText}</span>
+          </div>
+      </main>
+  )
 }
