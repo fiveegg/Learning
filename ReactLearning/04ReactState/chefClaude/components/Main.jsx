@@ -10,6 +10,12 @@ export default function Main() {
     const [recipeError, setRecipeError] = React.useState("")
     const recipeSection = React.useRef(null)
 
+    React.useEffect(() => {
+        if (recipe !== "" && recipeSection.current !== null) {
+            recipeSection.current.scrollIntoView()
+        }
+    }, [recipe])
+
     async function getRecipe() {
         setIsGenerating(true)
         setRecipeError("")
