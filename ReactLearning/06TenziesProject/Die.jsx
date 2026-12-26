@@ -1,7 +1,10 @@
 
 
 export default function Die(props) {
+  const style = {
+    background: props.isHeld ? "#59E391" : "white"
+  }
   return (
-    <button>{props.value}</button>
+    <button style = {style}>{props.value}</button>
   )
 }
