@@ -70,5 +70,6 @@ button.rollDice {
     font-size: 1.2rem;
     color: white;
     height: 50px;
-    width: 150px;
+    width: auto;
+    white-space: nowrap;
 }
