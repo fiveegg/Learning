@@ -9,14 +9,13 @@ export default function App() {
           .fill(0)
         .map(() => ({
           value: Math.ceil(Math.random() * 6),
-          isHeld: true,
+          isHeld: false,
           id: nanoid()
         }))
   }
 
   function hold(id) {
-    setDice(prevDice =>
-      prevDice.map(preDice =>
+    setDice(dice.map(preDice =>
         preDice.id === id
           ? { ...preDice, isHeld: !preDice.isHeld }
           : preDice
@@ -33,7 +32,12 @@ export default function App() {
     />)
 
   function rollDice() {
-    setDice(generateAllNewDice())
+    setDice(dice.map(
+      dic =>
+        dic.isHeld
+          ? dic
+          : {...dic, value: Math.ceil(Math.random() * 6)}
+    ))
   }
   return (
     <main>
