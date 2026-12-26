@@ -5,6 +5,6 @@ export default function Die(props) {
     background: props.isHeld ? "#59E391" : "white"
   }
   return (
-    <button style = {style}>{props.value}</button>
+    <button style={style} onClick={props.hold}>{props.value}</button>
   )
 }

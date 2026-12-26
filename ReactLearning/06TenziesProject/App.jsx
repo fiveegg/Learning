@@ -14,7 +14,23 @@ export default function App() {
         }))
   }
 
-  const diceElements = dice.map(dieObj => <Die key={dieObj.id} value={dieObj.value} isHeld={ dieObj.isHeld} />)
+  function hold(id) {
+    setDice(prevDice =>
+      prevDice.map(preDice =>
+        preDice.id === id
+          ? { ...preDice, isHeld: !preDice.isHeld }
+          : preDice
+      )
+    )
+  }
+
+  const diceElements = dice.map(dieObj =>
+    <Die
+      key={dieObj.id}
+      value={dieObj.value}
+      isHeld={dieObj.isHeld}
+      hold={() => {hold(dieObj.id)}}
+    />)
 
   function rollDice() {
     setDice(generateAllNewDice())
