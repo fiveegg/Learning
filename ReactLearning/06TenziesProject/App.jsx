@@ -38,12 +38,16 @@ export default function App() {
     />)
 
   function rollDice() {
-    setDice(dice.map(
-      dic =>
-        dic.isHeld
-          ? dic
-          : {...dic, value: Math.ceil(Math.random() * 6)}
-    ))
+    if (!gameWon) {
+      setDice(dice.map(
+        dic =>
+          dic.isHeld
+            ? dic
+            : {...dic, value: Math.ceil(Math.random() * 6)}
+      ))
+    } else {
+      setDice(generateAllNewDice())
+    }
   }
   return (
     <main>
