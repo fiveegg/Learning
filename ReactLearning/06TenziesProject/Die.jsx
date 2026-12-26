@@ -1,10 +1,15 @@
-
-
 export default function Die(props) {
-  const style = {
-    background: props.isHeld ? "#59E391" : "white"
-  }
-  return (
-    <button style={style} onClick={props.hold}>{props.value}</button>
-  )
+    const styles = {
+        backgroundColor: props.isHeld ? "#59E391" : "white"
+    }
+
+    return (
+        <button
+            style={styles}
+            onClick={props.hold}
+            aria-pressed={props.isHeld}
+            aria-label={`Die with value ${props.value},
+            ${props.isHeld ? "held" : "not held"}`}
+        >{props.value}</button>
+    )
 }
