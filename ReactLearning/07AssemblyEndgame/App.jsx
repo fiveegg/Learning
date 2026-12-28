@@ -1,6 +1,7 @@
 import React from "react"
 import Header from "./components/Header.jsx"
-import {languages} from "./languages.js"
+import { languages } from "./languages.js"
+import clsx from "clsx"
 
 
 export default function Hangman() {
@@ -30,14 +31,25 @@ export default function Hangman() {
     <span key={index}>{letter.toUpperCase()}</span>
   ))
 
-  const keyboardElements = alphabet.split("").map(letter => (
-    <button
-      key={letter}
-      onClick={() => addGuessedLetter(letter)}
-    >
-      {letter.toUpperCase()}
-    </button>
-  ))
+  const keyboardElements = alphabet.split("").map(letter => {
+    const isGuessed = guessedLetters.includes(letter)
+    const isInWord = currentWord.includes(letter)
+    const className = clsx("letter", {
+      wrong: isGuessed && !isInWord,
+      correct: isGuessed && isInWord
+    })
+
+    return (
+      <button
+        className={className}
+        key={letter}
+        onClick={() => addGuessedLetter(letter)}
+      >
+        {letter.toUpperCase()}
+      </button>
+    )
+  }
+  )
 
   return (
     <main>

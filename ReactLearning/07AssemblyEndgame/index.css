@@ -98,6 +98,14 @@ section.keyboard > button {
     cursor: pointer;
 }
 
+.letter.wrong {
+    background: #EC5D49;
+}
+
+.letter.correct {
+    background: #10A95B;
+}
+
 button.new-game {
     background-color: #11B5E5;
     border: 1px solid #D7D7D7;
