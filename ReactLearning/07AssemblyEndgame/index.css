@@ -59,3 +59,21 @@ section.language-chips {
     border-radius: 6px;
     padding: 4.5px;
 }
+
+section.word {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+    gap: 2px;
+}
+
+section.word > span {
+    height: 40px;
+    width: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.125rem;
+    background:#323232;
+    border-bottom: 1px solid #F9F4DA;
+}
