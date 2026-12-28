@@ -5,16 +5,24 @@ import {languages} from "./languages.js"
 
 export default function Hangman() {
   const [currentWord, setCurrentWord] = React.useState("react")
-
+  const [guessedLetters, setGuessedLetters] = React.useState([])
+  console.log(guessedLetters)
   const alphabet = "abcdefghijklmnopqrstuvwxyz"
 
+  function addGuessedLetter(letter) {
+    setGuessedLetters(prevLetters =>
+      prevLetters.includes(letter) ?
+      prevLetters :
+      [...prevLetters, letter]
+    )
+  }
   const languageElements = languages.map(language => {
     const style = {
       background: language.backgroundColor,
       color: language.color
     }
     return (
-      <span className="chip" style={style}>{language.name}</span>
+      <span key={language.name} className="chip" style={style}>{language.name}</span>
     )
   })
 
@@ -23,7 +31,12 @@ export default function Hangman() {
   ))
 
   const keyboardElements = alphabet.split("").map(letter => (
-    <button key={letter}>{letter.toUpperCase()}</button>
+    <button
+      key={letter}
+      onClick={() => addGuessedLetter(letter)}
+    >
+      {letter.toUpperCase()}
+    </button>
   ))
 
   return (
