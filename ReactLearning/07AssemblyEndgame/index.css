@@ -53,6 +53,8 @@ section.language-chips {
     gap: 10px;
     justify-content: center;
     max-width: 350px;
+    margin-bottom: 50px;
+    margin-inline: auto;
 }
 
 .chip{
@@ -63,8 +65,8 @@ section.language-chips {
 section.word {
     display: flex;
     justify-content: center;
-    margin-bottom: 20px;
     gap: 2px;
+    margin-bottom: 50px;
 }
 
 section.word > span {
@@ -76,4 +78,21 @@ section.word > span {
     font-size: 1.125rem;
     background:#323232;
     border-bottom: 1px solid #F9F4DA;
+}
+
+section.keyboard {
+    max-width: 450px;
+    display:flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+section.keyboard > button {
+    height: 35px;
+    width: 35px;
+    background: #FCBA29;
+    border: 1px solid #D7D7D7;
+    border-radius: 3px;
+    cursor: pointer;
 }
