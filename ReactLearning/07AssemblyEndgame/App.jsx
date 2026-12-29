@@ -5,9 +5,17 @@ import clsx from "clsx"
 
 
 export default function Hangman() {
+  // State values
   const [currentWord, setCurrentWord] = React.useState("react")
   const [guessedLetters, setGuessedLetters] = React.useState([])
-  console.log(guessedLetters)
+
+  //Derived values
+  const wrongGuessesArray = guessedLetters.filter(
+    letter => !currentWord.includes(letter)
+  )
+
+
+  // Static values
   const alphabet = "abcdefghijklmnopqrstuvwxyz"
 
   function addGuessedLetter(letter) {
