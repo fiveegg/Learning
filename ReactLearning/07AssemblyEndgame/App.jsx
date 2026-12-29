@@ -30,10 +30,18 @@ function drawSkull(ctx) {
     ctx.fillText("💀", this.x, this.y)
 }
 
+function FarewellMessage({ language }) {
+    const [message] = React.useState(
+        () => getFarewellText(language)
+    )
+    return <p className="farewell-message">{message}</p>
+}
+
 export default function Hangman() {
   // State values
   const [currentWord, setCurrentWord] = React.useState(getRandomWord)
   const [guessedLetters, setGuessedLetters] = React.useState([])
+  const [timeLeft, setTimeLeft] = React.useState(60)
 
   //Derived values
   const maxWrongGuesses = languages.length - 1
@@ -42,13 +50,24 @@ export default function Hangman() {
   ).length
   const numGuessesLeft = maxWrongGuesses - wrongGuessesCount
   const isGameWon =
-      currentWord.split("").every(letter => guessedLetters.includes(letter))
-  const isGameLost = numGuessesLeft <= 0
+    currentWord.split("").every(letter => guessedLetters.includes(letter))
+  const isTimeUp = timeLeft <= 0
+  const isGameLost = numGuessesLeft <= 0 || isTimeUp
   const isGameOver = isGameWon || isGameLost
   const lastGuessedLetter = guessedLetters.at(-1)
   const isLastGuessLetterWrong =
     lastGuessedLetter !== undefined &&
     !currentWord.includes(lastGuessedLetter)
+
+  React.useEffect(() => {
+      if (isGameOver) return
+
+      const timerId = setInterval(() => {
+          setTimeLeft(prevTime => prevTime - 1)
+      }, 1000)
+
+      return () => clearInterval(timerId)
+  }, [isGameOver])
 
   // Static values
   const alphabet = "abcdefghijklmnopqrstuvwxyz"
@@ -121,8 +140,13 @@ export default function Hangman() {
 
   function renderGameStatus() {
     if (!isGameOver && isLastGuessLetterWrong) {
-        const lostLanguage = languages[wrongGuessesCount-1].name
-      return <p className="farewell-message">{ getFarewellText(lostLanguage) }</p>
+      const lostLanguage = languages[wrongGuessesCount - 1].name
+      return (
+        <FarewellMessage
+            key={lostLanguage}
+            language={lostLanguage}
+        />
+      )
     } else if (isGameWon) {
         return (
             <>
@@ -146,6 +170,7 @@ export default function Hangman() {
   function newGame() {
     setCurrentWord(getRandomWord())
     setGuessedLetters([])
+    setTimeLeft(60)
   }
 
   return (
@@ -168,7 +193,10 @@ export default function Hangman() {
       <section className="language-chips">
         {languageElements}
       </section>
-      <p>Remaining guesses: {numGuessesLeft}</p>
+      <section className="game-stat">
+        <p>Remaining guesses: {numGuessesLeft}</p>
+        <p>Time left: {timeLeft}s</p>
+      </section>
       <section className="word">
         {letterElement}
       </section>

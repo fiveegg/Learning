@@ -125,6 +125,13 @@ section.word > span.missed-letter {
     color: #EC5D49;
 }
 
+section.game-stats {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 350px;
+}
+
 section.keyboard {
     max-width: 450px;
     display:flex;
