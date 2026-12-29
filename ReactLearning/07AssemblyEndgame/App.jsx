@@ -42,6 +42,7 @@ export default function Hangman() {
   const [currentWord, setCurrentWord] = React.useState(getRandomWord)
   const [guessedLetters, setGuessedLetters] = React.useState([])
   const [timeLeft, setTimeLeft] = React.useState(60)
+  const [hasStarted, setHasStarted] = React.useState(false)
 
   //Derived values
   const maxWrongGuesses = languages.length - 1
@@ -54,20 +55,21 @@ export default function Hangman() {
   const isTimeUp = timeLeft <= 0
   const isGameLost = numGuessesLeft <= 0 || isTimeUp
   const isGameOver = isGameWon || isGameLost
+  const isPlaying = hasStarted && !isGameOver
   const lastGuessedLetter = guessedLetters.at(-1)
   const isLastGuessLetterWrong =
     lastGuessedLetter !== undefined &&
     !currentWord.includes(lastGuessedLetter)
 
   React.useEffect(() => {
-      if (isGameOver) return
+      if (!isPlaying) return
 
       const timerId = setInterval(() => {
           setTimeLeft(prevTime => prevTime - 1)
       }, 1000)
 
       return () => clearInterval(timerId)
-  }, [isGameOver])
+  }, [isPlaying])
 
   // Static values
   const alphabet = "abcdefghijklmnopqrstuvwxyz"
@@ -128,7 +130,7 @@ export default function Hangman() {
         className={className}
         key={letter}
         onClick={() => addGuessedLetter(letter)}
-        disabled={isGameOver}
+        disabled={!isPlaying}
         aria-disabled={guessedLetters.includes(letter)}
         aria-label={`Letter ${letter}`}
       >
@@ -171,6 +173,7 @@ export default function Hangman() {
     setCurrentWord(getRandomWord())
     setGuessedLetters([])
     setTimeLeft(60)
+    setHasStarted(false)
   }
 
   return (
@@ -223,7 +226,14 @@ export default function Hangman() {
       <section className="keyboard">
         {keyboardElements}
       </section>
-      {isGameOver && <button className="new-game" onClick={newGame}>New Game!</button>}
+      {!isPlaying && (
+        <button
+          className="new-game"
+          onClick={isGameOver ? newGame : ()=> setHasStarted(true)}
+        >
+          {isGameOver ? "New Game!" : "Start Game!"}
+        </button>
+      )}
     </main>
   )
 }
