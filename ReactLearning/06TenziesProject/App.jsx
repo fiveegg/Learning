@@ -4,20 +4,33 @@ import { nanoid } from "nanoid"
 import Confetti from "react-confetti"
 
 export default function App() {
-  const [dice, setDice] = React.useState(() => generateAllNewDice())
-  const refButton = React.useRef(null)
-  const [timeLeft, setTimeleft] = React.useState(30)
 
-  const gameWon =
+  //State values
+  const refButton = React.useRef(null)
+  const [dice, setDice] = React.useState(() => generateAllNewDice())
+  const [timeLeft, setTimeLeft] = React.useState(10)
+
+  //Derived values
+  const isTimeUp = timeLeft <= 0
+  const isGameWon =
       dice.every(die => die.isHeld) &&
       dice.every(die => die.value === dice[0].value)
+  const isGameOver = isTimeUp || isGameWon
 
-  const gameOver = gameWon ||timeLeft === 0
   React.useEffect(() => {
-    if (gameWon) {
+    if (isGameOver) return
+    const timerId = setInterval(() => {
+        setTimeLeft(prevTime => prevTime - 1)
+    }, 1000)
+
+    return () => clearInterval(timerId)
+  }, [isGameOver])
+
+  React.useEffect(() => {
+    if (isGameOver) {
       refButton.current.focus()
     }
-  }, [gameWon])
+  }, [isGameOver])
 
   function generateAllNewDice() {
       return new Array(10)
@@ -47,7 +60,7 @@ export default function App() {
     />)
 
   function rollDice() {
-    if (!gameWon) {
+    if (!isGameWon) {
       setDice(dice.map(
         dic =>
           dic.isHeld
@@ -60,17 +73,18 @@ export default function App() {
   }
   return (
     <main>
-      {gameWon && <Confetti />}
+      {isGameWon && <Confetti />}
       <div aria-live="polite" className="sr-only">
-          {gameWon && <p>Congratulations! You won! Press "New Game" to start again.</p>}
+          {isGameWon && <p>Congratulations! You won! Press "New Game" to start again.</p>}
       </div>
       <h1 className="title">Tenzies</h1>
       <p className="instructions">Roll until all dice are the same. Click each die to freeze it at its current value between rolls.</p>
+      <p>Reamin time:  {timeLeft}</p>
       <div className="dice-container">
         {diceElements}
       </div>
       <button ref={refButton} className="rollDice" onClick={rollDice}>
-        {gameOver ? "New Game" : "Roll"}
+        {isGameOver ? "New Game" : "Roll"}
       </button>
     </main>
   )
