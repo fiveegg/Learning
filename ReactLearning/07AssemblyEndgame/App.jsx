@@ -2,6 +2,7 @@ import React from "react"
 import Header from "./components/Header.jsx"
 import { languages } from "./languages.js"
 import clsx from "clsx"
+import { getFarewellText } from "./utils.js"
 
 
 export default function Hangman() {
@@ -17,6 +18,10 @@ export default function Hangman() {
       currentWord.split("").every(letter => guessedLetters.includes(letter))
   const isGameLost = wrongGuessesCount >= languages.length - 1
   const isGameOver = isGameWon || isGameLost
+  const lastGuessedLetter = guessedLetters.at(-1)
+  const isLastLetterWrong =
+    lastGuessedLetter !== undefined &&
+    !currentWord.includes(lastGuessedLetter)
 
   // Static values
   const alphabet = "abcdefghijklmnopqrstuvwxyz"
@@ -76,30 +81,33 @@ export default function Hangman() {
   )
 
   function renderGameStatus() {
-      if (!isGameOver) {
-          return null
-      }
+    if (!isGameOver && isLastLetterWrong) {
+        const lostLanguage = languages[wrongGuessesCount-1].name
+      return <p className="farewell-message">{ getFarewellText(lostLanguage) }</p>
+    } else if (isGameWon) {
+        return (
+            <>
+                <h2>You win!</h2>
+                <p>Well done! 🎉</p>
+            </>
+        )
+    } else if (isGameLost){
+        return (
+            <>
+                <h2>Game over!</h2>
+                <p>You lose! Better start learning Assembly 😭</p>
+            </>
+        )
+    } else {
+      return null
+    }
 
-      if (isGameWon) {
-          return (
-              <>
-                  <h2>You win!</h2>
-                  <p>Well done! 🎉</p>
-              </>
-          )
-      } else {
-          return (
-              <>
-                  <h2>Game over!</h2>
-                  <p>You lose! Better start learning Assembly 😭</p>
-              </>
-          )
-      }
   }
 
   const gameStatusClass = clsx("game-status", {
     won: isGameWon,
-    lost: isGameLost
+    lost: isGameLost,
+    farewellMessage: !isGameOver && isLastLetterWrong
   })
   return (
     <main>
