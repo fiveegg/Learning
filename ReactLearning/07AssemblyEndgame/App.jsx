@@ -13,7 +13,10 @@ export default function Hangman() {
   const wrongGuessesCount = guessedLetters.filter(
     letter => !currentWord.includes(letter)
   ).length
-
+  const isGameWon =
+      currentWord.split("").every(letter => guessedLetters.includes(letter))
+  const isGameLost = wrongGuessesCount >= languages.length - 1
+  const isGameOver = isGameWon || isGameLost
 
   // Static values
   const alphabet = "abcdefghijklmnopqrstuvwxyz"
@@ -88,7 +91,7 @@ export default function Hangman() {
       <section className="keyboard">
         {keyboardElements}
       </section>
-      <button className="new-game">New Game!</button>
+      {isGameOver && <button className="new-game">New Game!</button>}
     </main>
   )
 }
