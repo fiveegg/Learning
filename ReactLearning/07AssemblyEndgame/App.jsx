@@ -12,16 +12,17 @@ export default function Hangman() {
   const [guessedLetters, setGuessedLetters] = React.useState([])
 
   //Derived values
-  const numGuessesLeft = languages.length - 1
+  const maxWrongGuesses = languages.length - 1
   const wrongGuessesCount = guessedLetters.filter(
     letter => !currentWord.includes(letter)
   ).length
+  const numGuessesLeft = maxWrongGuesses - wrongGuessesCount
   const isGameWon =
       currentWord.split("").every(letter => guessedLetters.includes(letter))
-  const isGameLost = wrongGuessesCount >= numGuessesLeft
+  const isGameLost = numGuessesLeft <= 0
   const isGameOver = isGameWon || isGameLost
   const lastGuessedLetter = guessedLetters.at(-1)
-  const isLastLetterWrong =
+  const isLastGuessLetterWrong =
     lastGuessedLetter !== undefined &&
     !currentWord.includes(lastGuessedLetter)
 
@@ -39,7 +40,7 @@ export default function Hangman() {
   const gameStatusClass = clsx("game-status", {
     won: isGameWon,
     lost: isGameLost,
-    farewellMessage: !isGameOver && isLastLetterWrong
+    farewellMessage: !isGameOver && isLastGuessLetterWrong
   })
 
   const languageElements = languages.map((language, index) => {
@@ -66,7 +67,7 @@ export default function Hangman() {
     )
     return (
       <span key={index} className={letterClassName}>
-        {shouldRevealLetter ? guessedLetters.includes(letter) : ""}
+        {shouldRevealLetter ? letter.toUpperCase() : ""}
       </span>
     )
   })
@@ -95,7 +96,7 @@ export default function Hangman() {
   )
 
   function renderGameStatus() {
-    if (!isGameOver && isLastLetterWrong) {
+    if (!isGameOver && isLastGuessLetterWrong) {
         const lostLanguage = languages[wrongGuessesCount-1].name
       return <p className="farewell-message">{ getFarewellText(lostLanguage) }</p>
     } else if (isGameWon) {
@@ -143,6 +144,7 @@ export default function Hangman() {
       <section className="language-chips">
         {languageElements}
       </section>
+      <p>Remaining guesses: {numGuessesLeft}</p>
       <section className="word">
         {letterElement}
       </section>
@@ -161,7 +163,8 @@ export default function Hangman() {
         </p>
         <p>Current word: {currentWord.split("").map(letter =>
         guessedLetters.includes(letter) ? letter + "." : "blank.")
-        .join(" ")}</p>
+          .join(" ")}
+        </p>
 
       </section>
 
