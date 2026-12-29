@@ -58,15 +58,17 @@ export default function Hangman() {
     )
   })
 
-  const letterElement = currentWord.split("").map((letter, index) => (
-    <span key={index}>
-      {
-        guessedLetters.includes(letter) ?
-          letter.toUpperCase() :
-          ""
-      }
-    </span>
-  ))
+  const letterElement = currentWord.split("").map((letter, index) => {
+    const shouldRevealLetter = isGameLost || guessedLetters.includes(letter)
+    const letterClassName = clsx(
+        isGameLost && !guessedLetters.includes(letter) && "missed-letter"
+    )
+    return (
+      <span key={index} className={missed-letter}>
+        {shouldRevealLetter ? guessedLetters.includes(letter) : ""}
+      </span>
+    )
+  })
 
   const keyboardElements = alphabet.split("").map(letter => {
     const isGuessed = guessedLetters.includes(letter)
