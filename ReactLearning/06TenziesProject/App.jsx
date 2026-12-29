@@ -14,8 +14,9 @@ export default function App() {
   const isTimeUp = timeLeft === 0
   const isGameWon =
       dice.every(die => die.isHeld) &&
-      dice.every(die => die.value === dice[0].value)
-  const isGameOver = isTimeUp || isGameWon
+    dice.every(die => die.value === dice[0].value)
+  const isGameLost = isTimeUp && !isGameWon
+  const isGameOver = isGameLost || isGameWon
   const isPlaying = timeLeft !== null && !isGameOver
 
   React.useEffect(() => {
@@ -64,7 +65,7 @@ export default function App() {
     if (!isGameOver) {
 
       if (timeLeft === null) {
-        setTimeLeft(10)
+        setTimeLeft(30)
       }
       setDice(dice.map(
         dic =>
@@ -79,13 +80,18 @@ export default function App() {
   }
   return (
     <main>
-      {isGameWon && <Confetti />}
+      {isGameOver && (
+          <Confetti
+              colors={isGameLost ? ["#64748B", "#94A3B8", "#CBD5E1"] : undefined}
+          />
+      )}
+
       <div aria-live="polite" className="sr-only">
           {isGameWon && <p>Congratulations! You won! Press "New Game" to start again.</p>}
       </div>
       <h1 className="title">Tenzies</h1>
       <p className="instructions">Roll until all dice are the same. Click each die to freeze it at its current value between rolls.</p>
-      <p>Reamin time: {timeLeft ?? 10}</p>
+      <p>Reamin time: {timeLeft ?? 30}</p>
       <div className="dice-container">
         {diceElements}
       </div>
