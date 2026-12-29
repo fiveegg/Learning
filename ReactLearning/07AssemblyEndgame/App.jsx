@@ -34,6 +34,13 @@ export default function Hangman() {
       [...prevLetters, letter]
     )
   }
+
+  const gameStatusClass = clsx("game-status", {
+    won: isGameWon,
+    lost: isGameLost,
+    farewellMessage: !isGameOver && isLastLetterWrong
+  })
+
   const languageElements = languages.map((language, index) => {
     const isLanguageLost = index < wrongGuessesCount
     const style = {
@@ -108,11 +115,11 @@ export default function Hangman() {
 
   }
 
-  const gameStatusClass = clsx("game-status", {
-    won: isGameWon,
-    lost: isGameLost,
-    farewellMessage: !isGameOver && isLastLetterWrong
-  })
+  function newGame() {
+    setCurrentWord(getRandomWord())
+    setGuessedLetters([])
+  }
+
   return (
     <main>
       <Header />
@@ -151,7 +158,7 @@ export default function Hangman() {
       <section className="keyboard">
         {keyboardElements}
       </section>
-      {isGameOver && <button className="new-game">New Game!</button>}
+      {isGameOver && <button className="new-game" onClick={newGame}>New Game!</button>}
     </main>
   )
 }
