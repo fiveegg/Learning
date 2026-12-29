@@ -5,6 +5,30 @@ import clsx from "clsx"
 import { getFarewellText, getRandomWord } from "./utils.js"
 import Confetti from "react-confetti"
 
+const winEffect = {
+    numberOfPieces: 1000
+}
+
+const lossEffect = {
+    numberOfPieces: 360,
+    tweenDuration: 8000,
+    initialVelocityX: 0.8,
+    initialVelocityY: { min: 2, max: 5 },
+    drawShape: drawSkull
+}
+
+function drawSkull(ctx) {
+    ctx.resetTransform()
+
+    ctx.font = "26px sans-serif"
+    ctx.textAlign = "center"
+    ctx.textBaseline = "middle"
+
+    ctx.shadowColor = "rgba(0, 0, 0, 0.6)"
+    ctx.shadowOffsetY = 2
+
+    ctx.fillText("💀", this.x, this.y)
+}
 
 export default function Hangman() {
   // State values
@@ -127,10 +151,10 @@ export default function Hangman() {
   return (
     <main>
       {
-        isGameWon &&
+        isGameOver &&
           <Confetti
               recycle={false}
-              numberOfPieces={1000}
+              {...(isGameLost ? lossEffect : winEffect)}
           />
       }
       <Header />
