@@ -2,21 +2,22 @@ import React from "react"
 import Header from "./components/Header.jsx"
 import { languages } from "./languages.js"
 import clsx from "clsx"
-import { getFarewellText } from "./utils.js"
+import { getFarewellText, getRandomWord } from "./utils.js"
 
 
 export default function Hangman() {
   // State values
-  const [currentWord, setCurrentWord] = React.useState("react")
+  const [currentWord, setCurrentWord] = React.useState(getRandomWord)
   const [guessedLetters, setGuessedLetters] = React.useState([])
 
   //Derived values
+  const numGuessesLeft = languages.length - 1
   const wrongGuessesCount = guessedLetters.filter(
     letter => !currentWord.includes(letter)
   ).length
   const isGameWon =
       currentWord.split("").every(letter => guessedLetters.includes(letter))
-  const isGameLost = wrongGuessesCount >= languages.length - 1
+  const isGameLost = wrongGuessesCount >= numGuessesLeft
   const isGameOver = isGameWon || isGameLost
   const lastGuessedLetter = guessedLetters.at(-1)
   const isLastLetterWrong =
@@ -73,7 +74,9 @@ export default function Hangman() {
         className={className}
         key={letter}
         onClick={() => addGuessedLetter(letter)}
-        disabled = {isGameOver}
+        disabled={isGameOver}
+        aria-disabled={guessedLetters.includes(letter)}
+        aria-label={`Letter ${letter}`}
       >
         {letter.toUpperCase()}
       </button>
@@ -113,7 +116,11 @@ export default function Hangman() {
   return (
     <main>
       <Header />
-      <section className={gameStatusClass}>
+      <section
+        className={gameStatusClass}
+        aria-live="polite"
+        role="status"
+      >
         {renderGameStatus()}
       </section>
       <section className="language-chips">
@@ -122,6 +129,25 @@ export default function Hangman() {
       <section className="word">
         {letterElement}
       </section>
+
+      <section
+        className="sr-only"
+        aria-live="polite"
+        role="status"
+      >
+        <p>
+            {currentWord.includes(lastGuessedLetter) ?
+                `Correct! The letter ${lastGuessedLetter} is in the word.` :
+                `Sorry, the letter ${lastGuessedLetter} is not in the word.`
+            }
+            You have {numGuessesLeft} attempts left.
+        </p>
+        <p>Current word: {currentWord.split("").map(letter =>
+        guessedLetters.includes(letter) ? letter + "." : "blank.")
+        .join(" ")}</p>
+
+      </section>
+
       <section className="keyboard">
         {keyboardElements}
       </section>
