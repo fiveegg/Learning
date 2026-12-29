@@ -74,6 +74,29 @@ export default function Hangman() {
     )
   }
   )
+
+  function renderGameStatus() {
+      if (!isGameOver) {
+          return null
+      }
+
+      if (isGameWon) {
+          return (
+              <>
+                  <h2>You win!</h2>
+                  <p>Well done! 🎉</p>
+              </>
+          )
+      } else {
+          return (
+              <>
+                  <h2>Game over!</h2>
+                  <p>You lose! Better start learning Assembly 😭</p>
+              </>
+          )
+      }
+  }
+
   const gameStatusClass = clsx("game-status", {
     won: isGameWon,
     lost: isGameLost
@@ -82,21 +105,7 @@ export default function Hangman() {
     <main>
       <Header />
       <section className={gameStatusClass}>
-        {
-          isGameWon && (
-          <>
-              <h2>You win!</h2>
-              <p>Well done! 🎉</p>
-          </>
-        )}
-        {
-          isGameLost && (
-            <>
-              <h2>Game over!</h2>
-              <p>You lose! Better start learning Assembly 😭</p>
-            </>
-          )
-        }
+        {renderGameStatus()}
       </section>
       <section className="language-chips">
         {languageElements}
