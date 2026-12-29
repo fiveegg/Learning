@@ -3,6 +3,7 @@ import Header from "./components/Header.jsx"
 import { languages } from "./languages.js"
 import clsx from "clsx"
 import { getFarewellText, getRandomWord } from "./utils.js"
+import Confetti from "react-confetti"
 
 
 export default function Hangman() {
@@ -64,7 +65,7 @@ export default function Hangman() {
         isGameLost && !guessedLetters.includes(letter) && "missed-letter"
     )
     return (
-      <span key={index} className={missed-letter}>
+      <span key={index} className={letterClassName}>
         {shouldRevealLetter ? guessedLetters.includes(letter) : ""}
       </span>
     )
@@ -124,6 +125,13 @@ export default function Hangman() {
 
   return (
     <main>
+      {
+        isGameWon &&
+          <Confetti
+              recycle={false}
+              numberOfPieces={1000}
+          />
+      }
       <Header />
       <section
         className={gameStatusClass}

@@ -1,5 +1,5 @@
 {
-  "name": "Scrim-s06j0b9",
+  "name": "assemblyendgame",
   "description": "https://scrimba.com/fullstack-path-c0fullstack/~0245/s03eoejir7/head",
   "scripts": {
     "start": "vite",
@@ -9,8 +9,9 @@
   },
   "dependencies": {
     "clsx": "^2.1.1",
-    "react": "19.0.0-rc-a99d8e8d-20240916",
-    "react-dom": "19.0.0-rc-a99d8e8d-20240916",
+    "react": "^19.3.1",
+    "react-confetti": "^6.4.0",
+    "react-dom": "^19.3.1",
     "vite": "latest"
   },
   "devDependencies": {
