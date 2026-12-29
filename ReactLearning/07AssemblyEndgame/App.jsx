@@ -74,13 +74,29 @@ export default function Hangman() {
     )
   }
   )
-
+  const gameStatusClass = clsx("game-status", {
+    won: isGameWon,
+    lost: isGameLost
+  })
   return (
     <main>
       <Header />
-      <section className="game-status">
-        <h2>You win!</h2>
-        <p>Well done! 🎉</p>
+      <section className={gameStatusClass}>
+        {
+          isGameWon && (
+          <>
+              <h2>You win!</h2>
+              <p>Well done! 🎉</p>
+          </>
+        )}
+        {
+          isGameLost && (
+            <>
+              <h2>Game over!</h2>
+              <p>You lose! Better start learning Assembly 😭</p>
+            </>
+          )
+        }
       </section>
       <section className="language-chips">
         {languageElements}
