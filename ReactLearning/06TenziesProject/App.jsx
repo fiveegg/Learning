@@ -8,23 +8,24 @@ export default function App() {
   //State values
   const refButton = React.useRef(null)
   const [dice, setDice] = React.useState(() => generateAllNewDice())
-  const [timeLeft, setTimeLeft] = React.useState(10)
+  const [timeLeft, setTimeLeft] = React.useState(null)
 
   //Derived values
-  const isTimeUp = timeLeft <= 0
+  const isTimeUp = timeLeft === 0
   const isGameWon =
       dice.every(die => die.isHeld) &&
       dice.every(die => die.value === dice[0].value)
   const isGameOver = isTimeUp || isGameWon
+  const isPlaying = timeLeft !== null && !isGameOver
 
   React.useEffect(() => {
-    if (isGameOver) return
+    if (!isPlaying) return
     const timerId = setInterval(() => {
         setTimeLeft(prevTime => prevTime - 1)
     }, 1000)
 
     return () => clearInterval(timerId)
-  }, [isGameOver])
+  }, [isPlaying])
 
   React.useEffect(() => {
     if (isGameOver) {
@@ -60,7 +61,11 @@ export default function App() {
     />)
 
   function rollDice() {
-    if (!isGameWon) {
+    if (!isGameOver) {
+
+      if (timeLeft === null) {
+        setTimeLeft(10)
+      }
       setDice(dice.map(
         dic =>
           dic.isHeld
@@ -69,6 +74,7 @@ export default function App() {
       ))
     } else {
       setDice(generateAllNewDice())
+      setTimeLeft(null)
     }
   }
   return (
@@ -79,7 +85,7 @@ export default function App() {
       </div>
       <h1 className="title">Tenzies</h1>
       <p className="instructions">Roll until all dice are the same. Click each die to freeze it at its current value between rolls.</p>
-      <p>Reamin time:  {timeLeft}</p>
+      <p>Reamin time: {timeLeft ?? 10}</p>
       <div className="dice-container">
         {diceElements}
       </div>
