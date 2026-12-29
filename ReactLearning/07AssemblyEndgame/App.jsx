@@ -10,9 +10,9 @@ export default function Hangman() {
   const [guessedLetters, setGuessedLetters] = React.useState([])
 
   //Derived values
-  const wrongGuessesArray = guessedLetters.filter(
+  const wrongGuessesCount = guessedLetters.filter(
     letter => !currentWord.includes(letter)
-  )
+  ).length
 
 
   // Static values
@@ -25,13 +25,20 @@ export default function Hangman() {
       [...prevLetters, letter]
     )
   }
-  const languageElements = languages.map(language => {
+  const languageElements = languages.map((language, index) => {
+    const isLanguageLost = index < wrongGuessesCount
     const style = {
       background: language.backgroundColor,
       color: language.color
     }
+    const className = clsx("chip", isLanguageLost && "lost")
     return (
-      <span key={language.name} className="chip" style={style}>{language.name}</span>
+      <span
+        key={language.name}
+        className= {className}
+        style={style}>
+        {language.name}
+      </span>
     )
   })
 
