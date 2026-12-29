@@ -73,6 +73,7 @@ export default function Hangman() {
         className={className}
         key={letter}
         onClick={() => addGuessedLetter(letter)}
+        disabled = {isGameOver}
       >
         {letter.toUpperCase()}
       </button>
