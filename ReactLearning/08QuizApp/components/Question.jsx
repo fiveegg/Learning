@@ -9,6 +9,8 @@ export default function Question() {
   const score = questions.filter(question =>
       question.selectedAnswer === question.correct_answer
   ).length
+  const allAnswered = questions.length > 0 &&
+    questions.every(question => question.selectedAnswer !== null)
 
   React.useEffect(() => {
     if (isChecked) return
@@ -93,6 +95,7 @@ export default function Question() {
         {isChecked && <p>You scored {score}/{questions.length} correct answer</p>}
         <button
           onClick={() => setIsChecked(prev => !prev)}
+          disabled={!allAnswered}
         >
           {isChecked ? "Play again" : "Check Answer"}
         </button>
