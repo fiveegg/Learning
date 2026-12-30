@@ -1,0 +1,156 @@
+/* 1cqw 为键盘宽度的 1%。保持键帽的倒角和键程随键盘等比缩放。 */
+.keyboard {
+  --case: #dfe2e8;
+  --ink: #555558;
+  --tool: #70778b;
+  --rim: linear-gradient(180deg, #fff 0%, #fafafa 18%, #efefef 60%, #dededf 100%);
+  --dish: linear-gradient(180deg, #eee 0%, #f5f5f5 43%, #fff 100%);
+  --edge: #fff;
+  --floor: #bcbec1;
+  --line: #00000019;
+  --shadow: #11131c35;
+  --travel: .55cqw;
+  container-type: inline-size;
+  color: #16171a;
+  background: var(--case);
+  border-radius: 6.4% 6.4% 15% 15% / 7.5% 7.5% 17.7% 17.7%;
+  box-shadow: inset 0 0 14px #fff2, inset 0 1px 2px #00000004;
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+}
+[data-theme="dark"] .keyboard {
+  --case: #23252a;
+  --ink: #f7f7f9;
+  --tool: #abb2c0;
+  --rim: linear-gradient(#64666b, #48494f 36%, #303138);
+  --dish: linear-gradient(#393b41, #505258);
+  --edge: #888991;
+  --floor: #15161b;
+  --line: #0006;
+  --shadow: #0008;
+  color: #fafafa;
+}
+.keyboard button {
+  display: grid;
+  place-items: center;
+  color: inherit;
+  background: none;
+  font: inherit;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  min-width: 0;
+}
+.keyboard button:focus-visible { outline: 2px solid #218afe; outline-offset: 1px; z-index: 1 }
+.suggestions {
+  height: 12.25cqw;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  font-size: 4.15cqw;
+}
+.suggestions button {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  line-height: 1.6;
+  padding: 0 1.5cqw;
+}
+.suggestions button + button { border-left: 1px solid #9397a409 }
+.suggestions button:active, .utilities button:active, .utilities [aria-pressed="true"] { color: #138cff }
+.rows {
+  display: grid;
+  margin: 0 1.95cqw;
+  gap: .72cqw;
+}
+.row {
+  display: flex;
+  height: 12.65cqw;
+  gap: .70cqw;
+}
+.row .key { flex: 1 0 0; min-height: 0; border-radius: 1.98cqw }
+.row .wide, .home .key:first-child, .home .key:last-child { flex: 1.54 }
+.bottom .key:nth-child(2) { flex: 2.17 }
+
+/* 第一层，固定的点击区域。第二层，边缘亮、底部暗的凸起外壳。 */
+.key .cap {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  color: var(--ink);
+  background: var(--rim);
+  box-shadow:
+    inset 0 .18cqw .19cqw var(--edge),
+    inset 0 -.12cqw .2cqw #00000009,
+    0 0 0 .14cqw var(--line),
+    0 .42cqw 0 var(--floor),
+    0 .54cqw .52cqw var(--shadow);
+  transition: transform 110ms ease-out, box-shadow 110ms ease-out;
+}
+
+/* 第三层，缩小一圈。与外壳的渐变方向恰好相反，产生内凹错觉。 */
+.cap::before {
+  content: "";
+  position: absolute;
+  inset: 1.72cqw 1.24cqw 1.64cqw;
+  border-radius: 2.05cqw;
+  background: var(--dish);
+  box-shadow: 0 -.09cqw .26cqw #00000006, 0 .08cqw .20cqw #ffffff60;
+}
+.legend {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  font-size: 5.7cqw;
+  font-weight: 400;
+  line-height: 1;
+  transform: translateY(-.34cqw);
+}
+.small .legend { font-size: 3.9cqw; opacity: .89; transform: none }
+.emoji .legend { font-size: 4.7cqw; transform: none }
+.legend svg { width: 6.65cqw; height: 6.65cqw }
+.key.return {
+  --rim: linear-gradient(#45acff, #149afb 40%, #0084fa);
+  --dish: linear-gradient(165deg, #1695fa, #41abff);
+  --edge: #72c2ff;
+  --ink: white;
+  --floor: #6c9bca;
+}
+.return .legend svg { width: 6.45cqw; stroke-width: 1.6 }
+
+/* :active 处理手指与鼠标。is-down 让实体键盘也触发相同的反馈。 */
+.key:is(:active, .is-down) .cap {
+  transform: translateY(var(--travel));
+  box-shadow: inset 0 .2cqw .5cqw #0001, 0 0 0 .13cqw var(--line);
+  transition-duration: 25ms;
+}
+.keyboard[data-surface="flat"] .cap {
+  box-shadow: none;
+  background: var(--edge);
+}
+.keyboard:not([data-surface="scoop"]) .cap::before { display: none }
+.keyboard[data-surface="flat"] .key:is(:active, .is-down) .cap {
+  transform: none;
+  filter: brightness(.85);
+}
+.utilities {
+  height: 19.95cqw;
+  padding: 0 7.8cqw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--tool);
+}
+.utilities button { width: max(9.1cqw, 40px); height: max(9.1cqw, 40px); border-radius: 50% }
+.utilities svg { width: 7.25cqw; height: 7.25cqw }
+@media (prefers-reduced-motion: reduce) {
+  .key .cap { transition: none }
+}
