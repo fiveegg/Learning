@@ -67,6 +67,7 @@ export default function App() {
 
       if (timeLeft === null) {
         setTimeLeft(30)
+        return
       }
       setDice(dice.map(
         dic =>
@@ -75,6 +76,7 @@ export default function App() {
             : {...dic, value: Math.ceil(Math.random() * 6)}
       ))
     } else {
+
       setDice(generateAllNewDice())
       setTimeLeft(null)
     }
