@@ -91,3 +91,8 @@ main {
     border: 1px solid #4D5B9E;
     background-color: white;
 }
+
+.answers > button[aria-pressed="true"] {
+    background-color: #D6DBF5;
+    border-color: #D6DBF5;
+}

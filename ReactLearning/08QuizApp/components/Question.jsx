@@ -7,7 +7,7 @@ export default function Question() {
     fetch("https://opentdb.com/api.php?amount=5")
       .then(res => res.json())
       .then(data => {
-        const newQuestion = data.results.map(question => {
+        const newQuestion = data.results.map((question, index) => {
           const answers = [
             question.correct_answer,
             ...question.incorrect_answers
@@ -23,21 +23,39 @@ export default function Question() {
 
           return {
             ...question,
-            answers: answers
+            id: index + 1,
+            answers: answers,
+            selectedAnswer: null
           }
         })
         setQuestions(newQuestion)
       })
   }, [])
 
+  function selectAnswer(id, answer) {
+    setQuestions(prevQuestions =>
+      prevQuestions.map(prevQuestion =>
+        prevQuestion.id === id ?
+        { ...prevQuestion, selectedAnswer: answer } :
+        prevQuestion
+    ))
+  }
+
   const questionElements = questions.map(question => {
 
     const answerElements = question.answers.map(answer => {
-      return <button key={answer}>{answer}</button>
+      return (
+        <button
+          key={answer}
+          onClick={() => selectAnswer(question.id, answer)}
+          aria-pressed={question.selectedAnswer === answer}
+        >
+          {answer}
+        </button>)
     })
 
     return (
-      <div key={question.question} className="choiceQuestion">
+      <div key={question.id} className="choiceQuestion">
         <p className="question">{question.question}</p>
         <div className="answers">
           {answerElements}
