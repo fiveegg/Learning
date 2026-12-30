@@ -6,29 +6,42 @@ export default function Question() {
   React.useEffect(() => {
     fetch("https://opentdb.com/api.php?amount=5")
       .then(res => res.json())
-      .then(data => setQuestions(data.results))
+      .then(data => {
+        const newQuestion = data.results.map(question => {
+          const answers = [
+            question.correct_answer,
+            ...question.incorrect_answers
+          ]
+
+          for (let i = answers.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1))
+
+            const temp = answers[i]
+            answers[i] = answers[j]
+            answers[j] = temp
+          }
+
+          return {
+            ...question,
+            answers: answers
+          }
+        })
+        setQuestions(newQuestion)
+      })
   }, [])
 
   const questionElements = questions.map(question => {
-    const answers = [
-      question.correct_answer,
-      ...question.incorrect_answers
-    ]
 
-    const answerElements = answers.map(answer => {
+    const answerElements = question.answers.map(answer => {
       return <button key={answer}>{answer}</button>
     })
 
     return (
-      <div>
+      <div key={question.question} className="choiceQuestion">
         <p>{question.question}</p>
         {answerElements}
       </div>
     )
-    // 获取题目内容
-    // 合并正确答案和错误答案
-    // 打乱答案顺序
-    // 返回每道题对应的 JSX
   })
 
   return (
