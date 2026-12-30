@@ -38,8 +38,10 @@ export default function Question() {
 
     return (
       <div key={question.question} className="choiceQuestion">
-        <p>{question.question}</p>
-        {answerElements}
+        <p className="question">{question.question}</p>
+        <div className="answers">
+          {answerElements}
+        </div>
       </div>
     )
   })
