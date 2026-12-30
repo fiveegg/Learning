@@ -13,7 +13,7 @@ body {
     min-height: 100vh;
 }
 
-start {
+.start {
     display: flex;
     flex-direction: column;
     width: min(400px, 100%);
@@ -24,7 +24,7 @@ start {
     margin-inline: auto;
 }
 
-start > h1 {
+.start > h1 {
     color: #293264;
     font-weight: bold;
     font-size: 31.25px;
@@ -32,14 +32,16 @@ start > h1 {
     margin: 0px;
 }
 
-start > p {
+.start > p {
     color: #293264;
     font-weight: regular;
     font-size: 16px;
     font-style: Inter;
     margin-bottom: 50px;
 }
-start > button {
+
+.start > button,
+main > button {
     border-radius: 10px;
     padding: 10px 40px;
     background: #4D5B9E;
