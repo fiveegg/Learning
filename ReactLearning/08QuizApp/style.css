@@ -2,3 +2,48 @@
     box-sizing: border-box;
 }
 
+body {
+    margin: 0;
+}
+
+#root {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+start {
+    display: flex;
+    flex-direction: column;
+    width: min(400px, 100%);
+    aspect-ratio: 1;
+    border: 1px solid #293264;
+    justify-content: center;
+    align-items: center;
+    margin-inline: auto;
+}
+
+start > h1 {
+    color: #293264;
+    font-weight: bold;
+    font-size: 31.25px;
+    font-style: Karla;
+    margin: 0px;
+}
+
+start > p {
+    color: #293264;
+    font-weight: regular;
+    font-size: 16px;
+    font-style: Inter;
+    margin-bottom: 50px;
+}
+start > button {
+    border-radius: 10px;
+    padding: 10px 40px;
+    background: #4D5B9E;
+    color: white;
+    font-style: Inter;
+    font-size: 16px;
+}
