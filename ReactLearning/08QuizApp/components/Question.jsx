@@ -11,6 +11,7 @@ export default function Question() {
   ).length
 
   React.useEffect(() => {
+    if (isChecked) return
     fetch("https://opentdb.com/api.php?amount=5")
       .then(res => res.json())
       .then(data => {
@@ -37,7 +38,7 @@ export default function Question() {
         })
         setQuestions(newQuestion)
       })
-  }, [])
+  }, [isChecked])
 
   function selectAnswer(id, answer) {
     setQuestions(prevQuestions =>
@@ -87,9 +88,9 @@ export default function Question() {
       <footer>
         {isChecked && <p>You scored {score}/{questions.length} correct answer</p>}
         <button
-          onClick={() => setIsChecked(true)}
+          onClick={() => setIsChecked(prev => !prev)}
         >
-          Check Answer
+          {isChecked ? "Play again" : "Check Answer"}
         </button>
       </footer>
     </main>
