@@ -97,7 +97,7 @@ export default function App() {
         {diceElements}
       </div>
       <button ref={refButton} className="rollDice" onClick={rollDice}>
-        {isGameOver ? "New Game" : "Roll"}
+        {isGameOver ? "New Game" : isPlaying ? "Roll" : "Start"}
       </button>
     </main>
   )
