@@ -1,12 +1,16 @@
 # Getting Started
-Install the dependencies and run the project in watch mode
-```
+
+Install dependencies and start the Vite development server.
+
+```sh
 npm install
-npm run build # or watch to rebuild on change
-open index.html
+npm run dev
 ```
-Note that using Webpack is obselete and this archive has been provided
-for compatibility reasons. Prefer using Vite, check it at https://vitejs.dev
+
+Open the local URL printed by Vite. Saving a component updates the page automatically.
+
+Run `npm run build` to create a production build in `dist/` and `npm run preview` to preview it locally.
+
 ## About Scrimba
 
 At Scrimba our goal is to create the best possible coding school at the cost of a gym membership! 💜
