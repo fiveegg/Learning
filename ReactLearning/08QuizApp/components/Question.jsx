@@ -12,13 +12,15 @@ export default function Question() {
 
   React.useEffect(() => {
     if (isChecked) return
-    fetch("https://opentdb.com/api.php?amount=5")
+    fetch("https://opentdb.com/api.php?amount=5&encode=url3986")
       .then(res => res.json())
       .then(data => {
         const newQuestion = data.results.map((question, index) => {
+          const correctAnswer = decodeURIComponent(question.correct_answer)
+
           const answers = [
-            question.correct_answer,
-            ...question.incorrect_answers
+            correctAnswer,
+            ...question.incorrect_answers.map(decodeURIComponent)
           ]
 
           for (let i = answers.length - 1; i > 0; i--) {
@@ -32,6 +34,8 @@ export default function Question() {
           return {
             ...question,
             id: index + 1,
+            question: decodeURIComponent(question.question),
+            correct_answer: correctAnswer,
             answers: answers,
             selectedAnswer: null
           }
