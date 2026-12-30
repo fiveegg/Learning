@@ -58,7 +58,8 @@ export default function App() {
       key={dieObj.id}
       value={dieObj.value}
       isHeld={dieObj.isHeld}
-      hold={() => {hold(dieObj.id)}}
+      hold={() => { hold(dieObj.id) }}
+      isPlaying={isPlaying}
     />)
 
   function rollDice() {
