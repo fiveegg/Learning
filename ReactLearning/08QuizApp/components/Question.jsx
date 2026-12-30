@@ -1,7 +1,14 @@
 import React from "react"
 
 export default function Question() {
+  // State value
   const [questions, setQuestions] = React.useState([])
+  const [isChecked, setIsChecked] = React.useState(false)
+
+  // Derived value
+  const score = questions.filter(question =>
+      question.selectedAnswer === question.correct_answer
+  ).length
 
   React.useEffect(() => {
     fetch("https://opentdb.com/api.php?amount=5")
@@ -42,16 +49,26 @@ export default function Question() {
   }
 
   const questionElements = questions.map(question => {
-
     const answerElements = question.answers.map(answer => {
-      return (
-        <button
-          key={answer}
-          onClick={() => selectAnswer(question.id, answer)}
-          aria-pressed={question.selectedAnswer === answer}
-        >
-          {answer}
-        </button>)
+    const isSelected = question.selectedAnswer === answer
+    const isCorrect = question.correct_answer === answer
+    let className = ""
+    if (isChecked) {
+      if (isCorrect) {
+          className = "correct"
+      } else if (isSelected) {
+          className = "incorrect"
+      }
+    }
+    return (
+      <button
+        key={answer}
+        onClick={() => selectAnswer(question.id, answer)}
+        aria-pressed={question.selectedAnswer === answer}
+        className={className}
+      >
+        {answer}
+      </button>)
     })
 
     return (
@@ -67,7 +84,14 @@ export default function Question() {
   return (
     <main>
       {questionElements}
-      <button>Check Answer</button>
+      <footer>
+        {isChecked && <p>You scored {score}/{questions.length} correct answer</p>}
+        <button
+          onClick={() => setIsChecked(true)}
+        >
+          Check Answer
+        </button>
+      </footer>
     </main>
   )
 
