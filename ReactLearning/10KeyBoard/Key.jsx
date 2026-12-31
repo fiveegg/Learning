@@ -1,18 +1,22 @@
 
 
 export default function Key() {
+  const letters = [
+      'qwertyuiop',
+      'asdfghjkl',
+      'zxcvbnm'
+  ]
+
+  const rowElement = letters.map(row => (
+    <div className="row" key={row}>
+      {row.split("").map(letter => (
+        <button key={letter}>{letter}</button>
+      ))}
+    </div>
+  ))
   return (
     <div className="rows">
-      <div className="row">
-        <button>a</button>
-        <button>b</button>
-        <button>c</button>
-      </div>
-      <div className="row">
-        <button>d</button>
-        <button>e</button>
-        <button>f</button>
-      </div>
+      {rowElement}
     </div>
   )
 }
