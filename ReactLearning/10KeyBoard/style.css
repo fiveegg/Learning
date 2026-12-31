@@ -14,13 +14,20 @@ body {
     width: 536px;
     height: 455px;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     background:  #dfe2e8;
     border-radius: 34px 34px 80px 80px;
+    gap: 6px;
 }
 
-.rows > button {
+.row {
+    display: flex;
+    gap: 3px;
+}
+
+.row > button {
     position: relative;
     isolation: isolate;
     height: 68px;
@@ -30,14 +37,25 @@ body {
     font-size: 27px;
     color: #555;
     box-shadow:
-        0 4px 0 #bcbec1,
         inset 0 1px 1px #fff,
+        inset 0 -0.64px 1.07px #00000009,
+        0 3px 0 #bcbec1,
         0 0 0 0.7px #00000019,
         0 2.6px 2.5px #11131c35;
     background: linear-gradient(#fff, #dededf);
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
 }
 
-.rows > button::before {
+.row > button:active {
+    transform: translateY(3px);
+    box-shadow:
+        0 0 0 #bcbec1
+        0 0 0 0.7px #00000019
+        /*inset 0 1px 1px #fff,
+        /*0 1px 1px #11131c35;*/
+}
+
+.row > button::before {
     content: "";
     position: absolute;
     inset: 8px 6px;
