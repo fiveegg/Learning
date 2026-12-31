@@ -16,5 +16,9 @@
   },
   "devDependencies": {
     "vite": "^7.3.0"
+  },
+  "allowScripts": {
+    "fsevents@2.3.3": true,
+    "esbuild@0.28.2": true
   }
 }

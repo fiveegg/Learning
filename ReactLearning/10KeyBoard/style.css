@@ -1,0 +1,14 @@
+root {
+    height: 100vh;
+}
+
+.rows {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.rows > button {
+    aspect-ratio: 1;
+}
