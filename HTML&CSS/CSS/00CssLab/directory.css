@@ -1,0 +1,28 @@
+.directory { max-width: 47rem; }
+.directory header { border: none; }
+.directory h1 { font-family: inherit; font-size: 1.65rem; }
+#count { font-size: .92rem; color: #5a6478; }
+#search { margin-bottom: 14px; }
+#catalog h2 {
+  font-weight: 500;
+  font-size: .93rem;
+  color: #53627d;
+  border-bottom: 1px solid #cfd4df;
+  padding: 0 0 10px;
+  margin: 25px 0 0;
+}
+.entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 14px;
+  color: var(--ink);
+  padding: 17px 8px;
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+.entry strong { font: 500 1.12rem/1.5 var(--mono); color: var(--focus); overflow-wrap: anywhere; }
+.entry small { grid-column: 1 / -1; font-size: .95rem; }
+.entry:hover, .entry:focus-visible { background: #f9faff; }
+@media (max-width: 540px) {
+  .entry { grid-template-columns: minmax(0, 1fr); }
+}

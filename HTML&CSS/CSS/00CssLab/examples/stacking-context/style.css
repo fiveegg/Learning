@@ -1,0 +1,77 @@
+/* 先读这三个选择器。下面的标注和选择框只负责演示。 */
+.outer {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 280px;
+  height: 160px;
+  background: #e7e9ef;
+  outline: 1px solid #b7bac8;
+  border-radius: 8px;
+}
+.parent {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 140px;
+  height: 72px;
+  background: #cdcfd9;
+  border-radius: 8px;
+  font-weight: 500;
+}
+.parent::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: var(--layer, -1);
+  background: #a6c9fb;
+  border-radius: 8px;
+}
+/* 模型旁的控件和独立标注 */
+.layer-body {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 28px;
+  padding: 46px 0 26px;
+}
+.diagram { position: relative; }
+.annotations {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 44px 72px 44px;
+  place-items: center;
+  font-size: .875rem;
+  pointer-events: none;
+}
+.edge { width: 140px; height: 72px; outline: 1px dashed #71788e; border-radius: 8px; }
+#controls { display: grid; gap: 14px; width: min(100%, 340px); }
+#controls label {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 42%;
+  gap: 10px;
+}
+select {
+  appearance: none;
+  background: linear-gradient(45deg, transparent 46%, #74798b 47% 59%, transparent 60%) right 21px center / 6px 6px no-repeat,
+              linear-gradient(-45deg, transparent 46%, #74798b 47% 59%, transparent 60%) right 16px center / 6px 6px no-repeat;
+  padding: 8px 29px 8px 14px;
+  border: 1px solid #d5d9e2;
+  border-radius: 24px;
+}
+.results { text-align: center; }
+.result-line { display: flex; gap: 6px 24px; justify-content: center; flex-wrap: wrap; }
+#reason { color: #535d77; font-size: .9375rem; margin: 12px 0 24px; }
+.layer-code { background: #e4e6ee; padding: 18px; border-radius: 12px; align-items: flex-start; }
+pre { margin: 0; flex: 1; min-width: 0; white-space: pre-wrap; }
+@media (max-width: 660px) {
+  .layer-body { padding: 28px 0 18px; gap: 24px; }
+  .layer-code { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; padding: 14px; }
+  #controls label { grid-template-columns: 1fr 118px; }
+}

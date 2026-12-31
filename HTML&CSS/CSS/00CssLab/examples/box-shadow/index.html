@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>box-shadow · 盒阴影</title>
+  <link rel="stylesheet" href="../../shared/base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-lab="box-shadow">
+  <main class="lab">
+    <a class="back" href="../../index.html">实验目录</a>
+    <header>
+      <h1>box-shadow<small>盒阴影</small></h1>
+      <button id="reset" type="button">重置</button>
+    </header>
+    <div class="stage"><div class="box">.box</div></div>
+    <div class="code-row">
+      <code id="code"></code>
+      <button id="copy" type="button">复制 CSS</button>
+    </div>
+    <form id="controls" autocomplete="off">
+      <label class="slider" for="x">
+        水平偏移 X <output for="x" data-unit="px"></output>
+        <input type="range" name="x" id="x" min="-24" max="24" value="8">
+      </label>
+      <label class="slider" for="y">
+        垂直偏移 Y <output for="y" data-unit="px"></output>
+        <input type="range" name="y" id="y" min="-24" max="24" value="12">
+      </label>
+      <label class="slider" for="blur">
+        模糊半径 blur <output for="blur" data-unit="px"></output>
+        <input type="range" name="blur" id="blur" min="0" max="32" value="0">
+      </label>
+      <label class="slider" for="spread">
+        扩张半径 spread <output for="spread" data-unit="px"></output>
+        <input type="range" name="spread" id="spread" min="-16" max="16" value="0">
+      </label>
+      <label class="slider" for="alpha">
+        不透明度 <output for="alpha" data-unit="%"></output>
+        <input type="range" name="alpha" id="alpha" min="0" max="100" value="45">
+      </label>
+      <div class="options">
+        <label>颜色<input type="color" name="color" value="#339cff"></label>
+        <label><input type="checkbox" role="switch" name="inset">内阴影 inset</label>
+      </div>
+    </form>
+    <p id="feedback" role="status"></p>
+  </main>
+  <script src="../../shared/lab.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

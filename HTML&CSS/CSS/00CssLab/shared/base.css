@@ -1,0 +1,115 @@
+/* 共用的页面布局 */
+:root {
+  color-scheme: light;
+  --paper: #eff0f4;
+  --ink: #4d5068;
+  --line: #dcdfe6;
+  --blue: #339cff;
+  --focus: #155eb5;
+  font: 100%/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+button, input, select { color: inherit; font: inherit; cursor: pointer; }
+button, a { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+::selection { background: #b3d8ff; color: #233750; }
+.lab {
+  width: min(48rem, 100% - 2.5rem);
+  margin: 0 auto;
+  padding: clamp(24px, 7vh, 65px) 0 24px;
+  font-variant-numeric: tabular-nums;
+}
+button {
+  font-size: .875rem;
+  font-weight: 500;
+  background: transparent;
+  border: 1px solid #cbd0db;
+  border-radius: 9px;
+  padding: 7px 13px;
+  white-space: nowrap;
+}
+#reset { justify-self: end; }
+button:hover { background: #fafbfe; }
+button:active { background: #dfe4ee; }
+
+.code-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+code {
+  font: .9375rem/1.65 "SFMono-Regular", Menlo, Consolas, monospace;
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+.slider { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+.slider:focus-within [data-unit] { color: var(--focus); }
+input[type="range"] {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  appearance: none;
+  background: linear-gradient(#d9dce3, #d9dce3) no-repeat center / 100% 2px;
+  margin: 1px 0 0;
+}
+/* WebKit 系与 Firefox 的滑块选择器需要分开写。 */
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 50%;
+  background: var(--ink);
+}
+input[type="range"]::-moz-range-track { background: transparent; }
+select {
+  appearance: none;
+  background: linear-gradient(45deg, transparent 46%, #74798b 47% 59%, transparent 60%) right 21px center / 6px 6px no-repeat,
+              linear-gradient(-45deg, transparent 46%, #74798b 47% 59%, transparent 60%) right 16px center / 6px 6px no-repeat;
+  padding: 8px 29px 8px 14px;
+  border: 1px solid #d5d9e2;
+  border-radius: 24px;
+}
+:root { --mono: "SFMono-Regular", Menlo, Consolas, monospace; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  border-bottom: 1px solid var(--line); padding: 0 0 20px; }
+h1 { margin: 0; color: #242d46; font: 600 clamp(1.32rem, 4vw, 1.65rem)/1.4 var(--mono); overflow-wrap: anywhere; }
+h1 small { display: block; margin-top: 5px; font: 400 1rem/1.5 system-ui, sans-serif; color: #565e76; }
+.back { display: inline-flex; padding: 8px 0; margin: 0 0 16px; text-decoration: none;
+  font-size: .92rem; color: var(--focus); }
+.back:hover { text-decoration: underline; }
+#reset { flex: none; }
+#code { white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
+.code-row > #code { padding: 4px 9px; background: #e1e3ea; border-radius: 6px; }
+#feedback { min-height: 1.5rem; margin: 16px 0; text-align: center; color: var(--focus); font-size: .91rem; }
+.output { font-variant-numeric: tabular-nums; }
+.slider:focus-within output { color: var(--focus); }
+input[type="text"], input[type="search"] {
+  min-width: 0; width: 100%; padding: 12px 15px;
+  font-size: 1rem; background: #fff; border: 1px solid #cdd2dc; border-radius: 10px; cursor: text;
+}
+@media (max-width: 660px) {
+  .lab { width: calc(100% - 36px); padding-top: 14px; }
+  .back { margin-bottom: 6px; }
+  .code-row { flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  #code { font-size: .875rem; }
+  input[type="range"], button, select { min-height: 44px; }
+}
+@media (forced-colors: active) {
+  input[type="range"], input[type="checkbox"], select { appearance: auto; }
+  input[type="checkbox"]::before { display: none; }
+}

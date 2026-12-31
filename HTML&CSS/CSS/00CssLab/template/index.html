@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{slug}} · {{title}}</title>
+  <link rel="stylesheet" href="../../shared/base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-lab="{{slug}}">
+  <main class="lab">
+    <a class="back" href="../../index.html">实验目录</a>
+    <header>
+      <h1>{{slug}}<small>{{title}}</small></h1>
+      <button id="reset" type="button">重置</button>
+    </header>
+    <div class="stage"><div class="box">.box</div></div>
+    <form id="controls" autocomplete="off">
+      <label for="value">{{slug}} 的值</label>
+      <input id="value" name="propertyValue" type="text" value="{{value}}" placeholder="输入 CSS 属性值" spellcheck="false">
+      <p id="hint" aria-live="polite"></p>
+    </form>
+    <div class="code-row">
+      <code id="code"></code>
+      <button id="copy" type="button">复制 CSS</button>
+    </div>
+    <p id="feedback" role="status"></p>
+  </main>
+  <script src="../../shared/lab.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用一根滑块控制 box-shadow</title>
+<style>
+  body { text-align: center; font: 16px/1.6 system-ui; color: #4d5068; background: #eff0f4; }
+  #box { width: 150px; margin: 90px auto 60px; padding-block: 32px;
+         border: 1px solid #c2c5ce; border-radius: 12px; background: white; }
+  input { width: min(70vw, 360px); display: block; margin: 14px auto; }
+  code { display: block; margin: 28px auto; }
+</style>
+<body>
+  <div id="box">.box</div>
+  <label>水平偏移 X <input id="x" type="range" min="-24" max="24" value="8"></label>
+  <code id="css"></code>
+  <script>
+    const box = document.querySelector("#box")
+    const x = document.querySelector("#x")
+    const css = document.querySelector("#css")
+    function update() {
+      const shadow = `${x.value}px 12px 0 0 rgba(51, 156, 255, 0.45)`
+      box.style.boxShadow = shadow
+      css.textContent = `box-shadow: ${shadow};`
+    }
+    x.addEventListener("input", update)
+    update()
+  </script>
+</body>
+</html>

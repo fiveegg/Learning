@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS 实验目录</title>
+  <link rel="stylesheet" href="shared/base.css">
+  <link rel="stylesheet" href="directory.css">
+</head>
+<body>
+  <main class="lab directory">
+    <header>
+      <h1>CSS 实验目录</h1>
+      <span id="count" role="status"></span>
+    </header>
+    <input id="search" type="search" placeholder="搜索属性、中文名或关键词" aria-label="搜索 CSS 实验" autocomplete="off">
+    <div id="catalog"></div>
+    <noscript>请启用 JavaScript 查看目录。也可以直接打开 examples 下的任意实验。</noscript>
+  </main>
+  <script src="catalog.js"></script>
+  <script src="directory.js"></script>
+</body>
+</html>

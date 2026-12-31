@@ -1,0 +1,6 @@
+{
+  "title": "盒阴影",
+  "group": "视觉效果",
+  "description": "拖动滑块，观察偏移、模糊、扩张、颜色和内阴影的变化。",
+  "keywords": ["box-shadow", "blur", "spread", "inset", "rgba", "投影", "透明度"]
+}

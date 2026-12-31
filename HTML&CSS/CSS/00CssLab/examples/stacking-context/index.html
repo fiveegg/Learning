@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>stacking-context · 绝对定位与层叠上下文</title>
+  <link rel="stylesheet" href="../../shared/base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-lab="stacking-context">
+  <main class="lab">
+    <a class="back" href="../../index.html">实验目录</a>
+    <header>
+      <h1>stacking-context<small>绝对定位与层叠上下文</small></h1>
+      <button id="reset" type="button">重置</button>
+    </header>
+    <div class="layer-body">
+      <div class="diagram" role="img" aria-label="外层 280 乘 160，虚线框是父级 140 乘 72，蓝色为伪元素">
+        <div class="outer"><div class="parent">文字</div></div>
+        <div class="annotations" aria-hidden="true">
+          <span>祖父级 .outer　280 × 160</span>
+          <span class="edge"></span>
+          <span>父级 .parent　140 × 72</span>
+        </div>
+      </div>
+      <form id="controls" autocomplete="off">
+        <label>父级 position
+          <select name="position"><option>relative</option><option>static</option></select>
+        </label>
+        <label>父级 isolation
+          <select name="isolation"><option>isolate</option><option>auto</option></select>
+        </label>
+        <label>伪元素 z-index
+          <select name="level"><option>-1</option><option>auto</option><option>0</option><option>1</option></select>
+        </label>
+      </form>
+    </div>
+    <div class="results" aria-live="polite">
+      <div class="result-line"><span id="size"></span><span id="order"></span></div>
+      <p id="reason"></p>
+    </div>
+    <div class="code-row layer-code">
+      <pre><code id="code"></code></pre>
+      <button id="copy" type="button">复制 CSS</button>
+    </div>
+    <p id="feedback" role="status"></p>
+  </main>
+  <script src="../../shared/lab.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

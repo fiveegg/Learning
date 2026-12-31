@@ -1,0 +1,16 @@
+.stage {
+  display: grid;
+  place-items: center;
+  min-height: 230px;
+}
+.box {
+  display: grid;
+  place-items: center;
+  width: 144px;
+  height: 100px;
+  font-family: var(--mono);
+  background: #b3d7ff;
+  border: 1px solid #6196cb;
+}
+#value { margin-top: 6px; }
+#hint { min-height: 1.5rem; margin: 6px 0 16px; color: #924022; }
