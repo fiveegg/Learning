@@ -1,14 +1,50 @@
-root {
-    height: 100vh;
+body {
+    margin: 0;
 }
 
-.rows {
+#root {
+    height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+
+}
+
+.rows {
+    width: 536px;
+    height: 455px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:  #dfe2e8;
+    border-radius: 34px 34px 80px 80px;
 }
 
 .rows > button {
-    aspect-ratio: 1;
+    position: relative;
+    isolation: isolate;
+    height: 68px;
+    width: 48px;
+    border: none;
+    border-radius: 10.6px;
+    font-size: 27px;
+    color: #555;
+    box-shadow:
+        0 4px 0 #bcbec1,
+        inset 0 1px 1px #fff,
+        0 0 0 0.7px #00000019,
+        0 2.6px 2.5px #11131c35;
+    background: linear-gradient(#fff, #dededf);
+}
+
+.rows > button::before {
+    content: "";
+    position: absolute;
+    inset: 8px 6px;
+    border-radius: 11px;
+    background: linear-gradient(#eee, #fff);
+    box-shadow:
+        0 -0.4px 1.2px #00000006,
+        0 0.4px 1px #ffffff60;
+    z-index: -1;
 }
