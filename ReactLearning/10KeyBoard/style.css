@@ -68,7 +68,20 @@ body {
     z-index: -1;
 }
 
-.row > button:first-child,
-.row > button:last-child {
+.row.letters > button:first-child,
+.row.letters > button:last-child {
     flex-grow: 1;
+}
+
+.controls > button {
+    flex: 1 0 0;
+    padding: 0;
+    min-width: 0;
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+}
+
+.controls > .space {
+    flex-grow: 2.17;
 }
