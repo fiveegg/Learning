@@ -85,3 +85,20 @@ body {
 .controls > .space {
     flex-grow: 2.17;
 }
+
+.controls > .return {
+    color: white;
+    background: linear-gradient(
+        #45acff,
+        #149afb 40%,
+        #0084fa
+    );
+}
+
+.controls > .return::before {
+    background: linear-gradient(
+        165deg,
+        #1695fa,
+        #41abff
+    );
+}
