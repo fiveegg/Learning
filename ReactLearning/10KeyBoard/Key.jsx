@@ -1,13 +1,12 @@
+import React from "react"
 
-
+const letters = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm']
+const symbols = ['1234567890', '-/:;()$&@', '.,?!\'“”']
 export default function Key() {
-  const letters = [
-      'qwertyuiop',
-      'asdfghjkl',
-      'zxcvbnm'
-  ]
 
-  const rowElement = letters.map((row, index) => (
+  const [mode, setMode] = React.useState(letters)
+
+  const rowElement = mode.map((row, index) => (
     <div className="row letters" key={row}>
       {index === 2 && (
         <button aria-label="Shift">⇧</button>
@@ -21,11 +20,17 @@ export default function Key() {
     </div>
   ))
 
+  function changeToNumber() {
+     setMode(mode === letters ? symbols : letters)
+  }
+
   return (
     <div className="rows">
       {rowElement}
       <div className="row controls">
-          <button>123</button>
+        <button onClick={changeToNumber}>
+          {mode === letters ? "123" : "ABC"}
+        </button>
           <button className="space"></button>
           <button className="return" aria-label="换行">
             <svg
